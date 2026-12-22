@@ -1,0 +1,117 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}Manage Projects - WorksEra{% endblock %}
+
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<div class="container">
+    <div class="page-header-container mb-4">
+        <a href="{{ url_for('admin.dashboard') }}"
+            class="btn btn-outline-primary btn-sm rounded-pill fw-bold back-btn-absolute">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+        </a>
+        <h1 class="page-heading">Manage Projects</h1>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createProjectModal">
+            <i class="fas fa-plus me-2"></i> Create New Project
+        </button>
+    </div>
+
+    <div class="row">
+        {% for project in projects %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0 hover-lift">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="card-title fw-bold text-primary mb-0">{{ project.title }}</h5>
+                        {% if project.status == 'Planning' %}
+                        <span class="badge bg-secondary">Planning</span>
+                        {% elif project.status == 'In Progress' %}
+                        <span class="badge bg-primary">In Progress</span>
+                        {% elif project.status == 'Completed' %}
+                        <span class="badge bg-success">Completed</span>
+                        {% else %}
+                        <span class="badge bg-warning text-dark">{{ project.status }}</span>
+                        {% endif %}
+                    </div>
+                    <h6 class="text-muted mb-3"><small>Client:</small> {{ project.client_name }}</h6>
+                    <p class="card-text text-muted small mb-3">
+                        {{ project.description[:100] }}{% if project.description|length > 100 %}...{% endif %}
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                        <small class="text-muted"><i class="fas fa-users me-1"></i> {{ project.member_count }}
+                            Members</small>
+                        <small class="text-danger"><i class="far fa-clock me-1"></i> {{ project.deadline }}</small>
+                    </div>
+                </div>
+                <div class="card-footer bg-light border-0 d-flex justify-content-between align-items-center">
+                    <a href="{{ url_for('admin.pm_project_report', project_id=project.id) }}"
+                        class="btn btn-sm btn-outline-info"><i class="fas fa-chart-bar me-1"></i>Analytics</a>
+                    <a href="{{ url_for('admin.project_detail', project_id=project.id) }}"
+                        class="btn btn-sm btn-outline-primary">View Dashboard</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12 text-center py-5">
+            <div class="text-muted">
+                <i class="fas fa-folder-open fa-3x mb-3 opacity-50"></i>
+                <h5>No Projects Yet</h5>
+                <p>Start by creating your first project above.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Create Project Modal -->
+    <div class="modal fade" id="createProjectModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create New Project</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form action="{{ url_for('admin.create_project') }}" method="POST">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Project Title</label>
+                            <input type="text" name="title" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Client Name</label>
+                            <input type="text" name="client_name" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Deadline</label>
+                            <input type="date" name="deadline" id="project_deadline" class="form-control" required>
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary">Create Project</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set minimum date to today for project deadline
+    document.addEventListener('DOMContentLoaded', function () {
+        const today = new Date().toISOString().split('T')[0];
+
+        const deadlineInput = document.getElementById('project_deadline');
+        if (deadlineInput) {
+            deadlineInput.setAttribute('min', today);
+        }
+    });
+</script>
+{% endblock %}

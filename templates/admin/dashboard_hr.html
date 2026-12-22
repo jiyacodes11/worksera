@@ -1,0 +1,211 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}HR Dashboard - WorksEra{% endblock %}
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<style>
+    .card-hover {
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+        cursor: pointer;
+        backface-visibility: hidden;
+        /* prevents pixel shifting/flicker */
+    }
+
+    .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    /* Force pointer on all children to prevent cursor flickering/swapping */
+    .card-hover *,
+    .card-hover h5,
+    .card-hover p,
+    .card-hover i {
+        cursor: pointer !important;
+    }
+
+    .hero-gradient {
+        background: linear-gradient(90deg, #0f172a 0%, #1e1b4b 100%);
+    }
+
+    .btn-custom {
+        padding: 0.6rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        width: 100%;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        /* Base border */
+    }
+
+    .btn-custom:hover {
+        background-color: white !important;
+        color: var(--btn-bg) !important;
+        border-color: var(--btn-bg);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Card Specific Styles */
+    .card-blue {
+        border: 1px solid #2563eb;
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.1);
+    }
+
+    .btn-blue {
+        --btn-bg: #1e40af;
+        background-color: var(--btn-bg);
+        color: white;
+    }
+
+    .card-purple {
+        border: 1px solid #7c3aed;
+        box-shadow: 0 4px 20px rgba(124, 58, 237, 0.1);
+    }
+
+    .btn-purple {
+        --btn-bg: #5b21b6;
+        background-color: var(--btn-bg);
+        color: white;
+    }
+
+    .card-teal {
+        border: 1px solid #0d9488;
+        box-shadow: 0 4px 20px rgba(13, 148, 136, 0.1);
+    }
+
+    .btn-teal {
+        --btn-bg: #0f766e;
+        background-color: var(--btn-bg);
+        color: white;
+    }
+
+    .card-indigo {
+        border: 1px solid #4f46e5;
+        box-shadow: 0 4px 20px rgba(79, 70, 229, 0.1);
+    }
+
+    .btn-indigo {
+        --btn-bg: #7c3aed;
+        background-color: var(--btn-bg);
+        color: white;
+    }
+
+    /* Using purple logic from mockup */
+</style>
+
+<!-- Hero Section -->
+<!-- Hero Section -->
+<!-- Hero Section -->
+<!-- Hero Section -->
+<div class="card border-0 rounded-4 mb-5 shadow overflow-hidden"
+    style="background: linear-gradient(to right, #0f172a, #1e1b4b);">
+    <div class="card-body p-5 position-relative">
+        <!-- Accent Line -->
+        <div class="position-absolute top-0 bottom-0 start-0 bg-indigo-500"
+            style="width: 6px; background-color: #6366f1;"></div>
+
+        <div class="d-flex align-items-center justify-content-between position-relative z-1">
+            <div>
+                <div class="d-flex align-items-center mb-2">
+                    <span
+                        class="badge bg-indigo-500 bg-opacity-25 text-white border border-white border-opacity-25 rounded-pill px-3 py-1 me-2"
+                        style="background-color: rgba(99, 102, 241, 0.2);">
+                        <i class="fas fa-user-tie me-2"></i> HR Admin
+                    </span>
+                </div>
+                <h1 class="display-5 fw-bold text-white mb-2">Hello, HR Manager</h1>
+                <p class="text-white text-opacity-75 mb-0 h5 fw-light">
+                    Manage the heart of WorksEra with precision and care.
+                </p>
+            </div>
+            <div class="d-none d-lg-block">
+                <div class="bg-white bg-opacity-10 rounded-circle p-4 d-flex align-items-center justify-content-center"
+                    style="width: 100px; height: 100px; backdrop-filter: blur(10px);">
+                    <i class="fas fa-shapes fa-3x text-white"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Background Decor -->
+        <div class="position-absolute top-0 end-0 h-100 w-50 d-none d-md-block"
+            style="background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 70%); pointer-events: none;">
+        </div>
+    </div>
+</div>
+
+<!-- Cards Grid -->
+<div class="row g-4 mb-5">
+    <!-- Card 1: Employees & Applicants (Indigo) -->
+    <div class="col-md-3">
+        <div class="card h-100 rounded-5 card-indigo p-3 bg-white">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary"
+                    style="background-color: #e0e7ff !important; color: #4338ca !important;">
+                    <i class="fas fa-users fa-lg"></i>
+                </div>
+            </div>
+            <h5 class="fw-bold text-dark mt-2">Employees</h5>
+            <p class="text-muted small mb-4">Manage staff and review new applicants.</p>
+            <a href="{{ url_for('admin.manage_employees') }}" class="btn btn-blue btn-custom stretched-link"
+                style="background-color: #4338ca;">
+                Manage <i class="fas fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Card 2: Leave Requests (Purple) -->
+    <div class="col-md-3">
+        <div class="card h-100 rounded-5 card-purple p-3 bg-white">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary"
+                    style="background-color: #ede9fe !important; color: #7c3aed !important;">
+                    <i class="fas fa-calendar-check fa-lg"></i>
+                </div>
+            </div>
+            <h5 class="fw-bold text-dark mt-2">Leave Requests</h5>
+            <p class="text-muted small mb-4">Time-off approvals requiring immediate attention.</p>
+            <a href="{{ url_for('admin.leaves') }}" class="btn btn-indigo btn-custom stretched-link">
+                Review <i class="fas fa-check-circle ms-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Card 3: On Probation (Teal) -->
+    <div class="col-md-3">
+        <div class="card h-100 rounded-5 card-teal p-3 bg-white">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary"
+                    style="background-color: #ccfbf1 !important; color: #0f766e !important;">
+                    <i class="fas fa-stopwatch fa-lg"></i>
+                </div>
+            </div>
+            <h5 class="fw-bold text-dark mt-2">On Probation</h5>
+            <p class="text-muted small mb-4">Monitoring mid-term review cycles for new hires.</p>
+            <a href="{{ url_for('admin.probation_tracker') }}" class="btn btn-teal btn-custom stretched-link">
+                Track <i class="fas fa-chart-line ms-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Card 4: Payroll (Purple) -->
+    <div class="col-md-3">
+        <div class="card h-100 rounded-5 card-purple p-3 bg-white" style="border-color: #9333ea;">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary"
+                    style="background-color: #fae8ff !important; color: #a855f7 !important;">
+                    <i class="fas fa-money-bill-wave fa-lg"></i>
+                </div>
+            </div>
+            <h5 class="fw-bold text-dark mt-2">Payroll</h5>
+            <p class="text-muted small mb-4">Manage employee salaries and generate slips.</p>
+            <a href="{{ url_for('admin.payroll_dashboard') }}" class="btn btn-indigo btn-custom stretched-link"
+                style="background-color: #9333ea;">
+                Manage <i class="fas fa-file-invoice-dollar ms-1"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

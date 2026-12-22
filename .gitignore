@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment & secrets
+.env
+.env.local
+
+# Databases (auto-created & seeded on startup)
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# User-uploaded / generated runtime files
+static/uploads/
+static/reports/graphs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

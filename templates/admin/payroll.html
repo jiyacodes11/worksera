@@ -1,0 +1,322 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}Payroll Management - WorksEra{% endblock %}
+
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<div class="container">
+    <style>
+        .payroll-card {
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Enhanced Card Borders */
+        .card-blue {
+            border: 2px solid #2563eb !important;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.15);
+            transition: transform 0.2s;
+        }
+
+        .card-purple {
+            border: 2px solid #7c3aed !important;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.15);
+            transition: transform 0.2s;
+        }
+
+        .card-teal {
+            border: 2px solid #0d9488 !important;
+            box-shadow: 0 4px 15px rgba(13, 148, 136, 0.15);
+            transition: transform 0.2s;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+        }
+
+        .badge-special {
+            background-color: #fbbf24;
+            color: #78350f;
+        }
+
+        .badge-regular {
+            background-color: #34d399;
+            color: #065f46;
+        }
+
+        /* Button Styling */
+        .btn-action {
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-generate-hover:hover {
+            background-color: transparent !important;
+            border: 2px solid #16a34a !important;
+            /* Green-600 */
+            color: #15803d !important;
+            /* Green-700 */
+            transform: translateY(-2px);
+        }
+    </style>
+
+    <!-- Standard Page Header -->
+    <div class="page-header-container" style="margin-bottom: 2rem !important;">
+        <a href="{{ url_for('admin.dashboard') }}"
+            class="btn btn-outline-primary btn-sm rounded-pill fw-bold back-btn-absolute">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+        </a>
+        <h1 class="page-heading">Payroll Management</h1>
+    </div>
+
+    <!-- Controls Section -->
+    <div class="card shadow-sm mb-4 border-0">
+        <div class="card-body bg-light rounded-4 p-4">
+            <form method="GET" action="{{ url_for('admin.payroll_dashboard') }}" class="row g-3 align-items-end">
+                <!-- Selectors -->
+                <div class="col-md-3">
+                    <label class="form-label fw-bold text-muted small text-uppercase">Month</label>
+                    <select name="month" class="form-select border-0 shadow-sm" required style="padding: 0.7rem;">
+                        {% for m in months %}
+                        <option value="{{ m.value }}" {% if m.value==selected_month %}selected{% endif %}>
+                            {{ m.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-bold text-muted small text-uppercase">Year</label>
+                    <select name="year" class="form-select border-0 shadow-sm" required style="padding: 0.7rem;">
+                        {% for y in years %}
+                        <option value="{{ y }}" {% if y==selected_year %}selected{% endif %}>{{ y }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- View Payroll Button -->
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary btn-action shadow-sm w-100">
+                        <i class="fas fa-filter me-2"></i>Filter View
+                    </button>
+                </div>
+
+                <!-- Generate Payroll Button -->
+                <div class="col-md-3">
+                    <button type="button" class="btn btn-success btn-action btn-generate-hover shadow-sm w-100"
+                        onclick="document.getElementById('generateForm').submit();">
+                        <i class="fas fa-magic me-2"></i>Generate Payroll
+                    </button>
+                </div>
+            </form>
+
+            <!-- Hidden Generate Form -->
+            <form id="generateForm" method="POST" action="{{ url_for('admin.generate_payroll') }}"
+                style="display: none;">
+                <input type="hidden" name="month" value="{{ selected_month }}">
+                <input type="hidden" name="year" value="{{ selected_year }}">
+            </form>
+        </div>
+    </div>
+
+    <!-- Summary Statistics -->
+    {% if summary and summary.total_employees > 0 %}
+    <div class="row g-4 mb-4">
+        <!-- Card 1: Total Employees (Blue) -->
+        <div class="col-md-3">
+            <div class="card h-100 rounded-5 card-blue p-3 bg-white card-hover">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary">
+                        <i class="fas fa-users fa-lg"></i>
+                    </div>
+                </div>
+                <h5 class="fw-bold text-dark mt-2">Total Employees</h5>
+                <p class="h3 fw-bold text-primary mb-0">{{ summary.total_employees }}</p>
+            </div>
+        </div>
+
+        <!-- Card 2: Total Payout (Purple) -->
+        <div class="col-md-3">
+            <div class="card h-100 rounded-5 card-purple p-3 bg-white card-hover">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary"
+                        style="background-color: #ede9fe !important; color: #7c3aed !important;">
+                        <i class="fas fa-rupee-sign fa-lg"></i>
+                    </div>
+                </div>
+                <h5 class="fw-bold text-dark mt-2">Total Payout</h5>
+                <p class="h3 fw-bold text-dark mb-0" style="color: #7c3aed !important;">{{ summary.total_payout |
+                    format_currency }}</p>
+            </div>
+        </div>
+
+        <!-- Card 3: Total Bonus (Teal) -->
+        <div class="col-md-3">
+            <div class="card h-100 rounded-5 card-teal p-3 bg-white card-hover">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary"
+                        style="background-color: #ccfbf1 !important; color: #0f766e !important;">
+                        <i class="fas fa-gift fa-lg"></i>
+                    </div>
+                </div>
+                <h5 class="fw-bold text-dark mt-2">Total Bonus</h5>
+                <p class="h3 fw-bold text-dark mb-0" style="color: #0f766e !important;">{{ summary.total_bonus |
+                    format_currency }}</p>
+            </div>
+        </div>
+
+        <!-- Card 4: Total PF (Purple) -->
+        <div class="col-md-3">
+            <div class="card h-100 rounded-5 card-purple p-3 bg-white card-hover"
+                style="border-color: #9333ea !important;">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary"
+                        style="background-color: #fae8ff !important; color: #a855f7 !important;">
+                        <i class="fas fa-piggy-bank fa-lg"></i>
+                    </div>
+                </div>
+                <h5 class="fw-bold text-dark mt-2">Total PF</h5>
+                <p class="h3 fw-bold text-dark mb-0" style="color: #9333ea !important;">{{ summary.total_pf |
+                    format_currency }}</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Payroll Records Table -->
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-header bg-white border-bottom py-3 rounded-top-4">
+            <h5 class="mb-0 fw-bold">
+                <i class="fas fa-table me-2 text-primary"></i>
+                Payroll Records <span class="text-muted small ms-2">({{ summary.month_name if summary else 'Selected
+                    Month'
+                    }} {{ selected_year }})</span>
+            </h5>
+        </div>
+        <div class="card-body p-0">
+            {% if payroll_records %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Employee</th>
+                            <th>Department</th>
+
+                            <th>Base Salary</th>
+                            <th>Performance</th>
+                            <th>Bonus</th>
+                            <th>PF (12%)</th>
+                            <th>Net Salary</th>
+                            <th class="pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in payroll_records %}
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-2">
+                                        <i class="fas fa-user text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">{{ record.full_name }}</div>
+                                        <small class="text-muted">{{ record.designation }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{ record.department }}</td>
+
+                            <td>{{ record.base_salary | format_currency }}</td>
+                            <td>
+                                {% if not record.is_special_user %}
+                                <span class="badge bg-info">{{ record.performance_score }}</span>
+                                <br>
+                                <small class="text-muted">
+                                    H:{{ record.high_tasks_completed }}
+                                    M:{{ record.medium_tasks_completed }}
+                                    L:{{ record.low_tasks_completed }}
+                                </small>
+                                {% else %}
+                                <span class="text-muted">N/A</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if record.bonus_amount > 0 %}
+                                <span class="text-success fw-bold">+{{ record.bonus_amount | format_currency }}</span>
+                                {% else %}
+                                <span class="text-muted">₹0.00</span>
+                                {% endif %}
+                            </td>
+                            <td><span class="text-danger">-{{ record.pf_deduction | format_currency }}</span></td>
+                            <td><strong class="text-primary">{{ record.final_salary | format_currency }}</strong></td>
+                            <td class="pe-4">
+                                <a href="{{ url_for('admin.payroll_employee_details', emp_id=record.employee_id) }}"
+                                    class="btn btn-sm btn-outline-primary me-1 rounded-pill px-3" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{{ url_for('admin.download_salary_slip', payroll_id=record.id) }}"
+                                    class="btn btn-sm btn-outline-success rounded-pill px-3" title="Download Slip">
+                                    <i class="fas fa-download"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <div class="bg-light rounded-circle p-4 d-inline-block mb-3">
+                    <i class="fas fa-file-invoice-dollar fa-3x text-muted"></i>
+                </div>
+                <h5 class="text-muted">No payroll generated for this month</h5>
+                <p class="text-muted mb-4">Click "Generate Payroll" to calculate salaries based on performance.</p>
+                <button class="btn btn-primary rounded-pill px-4"
+                    onclick="document.getElementById('generateForm').submit();">
+                    Generate Now
+                </button>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Formula Explanation -->
+    <div class="card shadow-sm mt-4 border-0 rounded-4">
+        <div class="card-header bg-light rounded-top-4">
+            <h6 class="mb-0 fw-bold text-muted"><i class="fas fa-calculator me-2"></i>Calculation Logic</h6>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 border-end">
+                    <h6 class="fw-bold text-primary mb-3">Regular Employees</h6>
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="mb-2"><i class="fas fa-angle-right me-2 text-muted"></i><strong>Score</strong> =
+                            (High ×
+                            0.3) + (Medium × 0.2) + (Low × 0.1)</li>
+                        <li class="mb-2"><i class="fas fa-angle-right me-2 text-muted"></i><strong>Bonus</strong> =
+                            min(Score × ₹2,000, 20% of Base Salary)</li>
+                        <li><i class="fas fa-angle-right me-2 text-muted"></i><strong>Final</strong> = Base + Bonus -
+                            12% PF
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6 ps-md-4">
+                    <h6 class="fw-bold text-warning mb-3">Special Users (HR/PM)</h6>
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="mb-2"><i class="fas fa-angle-right me-2 text-muted"></i>Fixed Value Roles (No tasks
+                            counted)</li>
+                        <li class="mb-2"><i class="fas fa-angle-right me-2 text-muted"></i><strong>No Bonus</strong>
+                            applied
+                        </li>
+                        <li><i class="fas fa-angle-right me-2 text-muted"></i><strong>Final</strong> = Base - 12% PF
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+{% endblock %}

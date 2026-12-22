@@ -1,0 +1,311 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}{{ project.title }} - WorksEra{% endblock %}
+
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<div class="row mb-5 fade-in-up">
+    <!-- Header -->
+    <div class="d-flex align-items-center justify-content-between mb-4 mt-4">
+        <a href="{{ url_for('admin.projects') }}"
+            class="btn btn-white border shadow-sm rounded-circle d-flex align-items-center justify-content-center"
+            style="width: 45px; height: 45px; transition: all 0.2s ease;">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <div>
+            <h1 class="page-heading display-6 fw-bold mb-0 ls-tight">{{ project.title }}</h1>
+            <div class="d-flex align-items-center mt-2">
+                <span class="text-muted small me-3"><i class="fas fa-building me-1"></i> Client: <strong
+                        class="text-dark">{{ project.client_name }}</strong></span>
+                <span class="text-muted small"><i class="far fa-calendar-alt me-1"></i> Due: {{ project.deadline
+                    }}</span>
+            </div>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+            <span class="badge bg-light text-dark border px-3 py-2">{{ project.status }}</span>
+        </div>
+    </div>
+
+    <!-- Main Content (70/30 Split) -->
+    <div class="row g-4 mb-4">
+        <!-- Left: Activity & Updates -->
+        <div class="col-lg-8">
+            <!-- Project Overview Card -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3 text-dark">Project Overview</h5>
+                    <p class="text-muted mb-4">{{ project.description }}</p>
+
+                    <!-- Metrics Row -->
+                    <div class="row g-3">
+                        <div class="col-4">
+                            <div class="text-center p-3 bg-light rounded-3">
+                                <h3 class="fw-bold mb-0 text-primary">{{ members|length }}</h3>
+                                <small class="text-muted">Team Members</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-center p-3 bg-light rounded-3">
+                                <h3 class="fw-bold mb-0 text-info">{{ logs|length }}</h3>
+                                <small class="text-muted">Activity Logs</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-center p-3 bg-light rounded-3">
+                                <h3 class="fw-bold mb-0 text-success">{{ project.status }}</h3>
+                                <small class="text-muted">Status</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post Update Section -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-header bg-gradient-blue text-white border-0 pt-4 px-4 pb-3">
+                    <h5 class="fw-bold mb-0"><i class="fas fa-pen me-2"></i>Post Project Update</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form action="{{ url_for('admin.add_project_log', project_id=project.id) }}" method="POST">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-muted">Log Type</label>
+                                <select name="log_type" class="form-select" id="logTypeSelect" required>
+                                    <option value="Internal Note">Internal Note</option>
+                                    <option value="Client Preference">Client Preference</option>
+                                    <option value="Decision">Decision</option>
+                                    <option value="Change Request">Change Request</option>
+                                    <option value="Status Update">Status Update</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 d-none" id="statusUpdateDiv">
+                                <label class="form-label small fw-bold text-muted">New Status</label>
+                                <select name="new_status" class="form-select">
+                                    <option value="Planning">Planning</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="On Hold">On Hold</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted">Update Content</label>
+                            <textarea name="content" class="form-control" rows="3"
+                                placeholder="Write your update here..." required></textarea>
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="fas fa-paper-plane me-1"></i> Post Update
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Activity Timeline -->
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-3">
+                    <h5 class="fw-bold mb-0 text-dark">Project Activity</h5>
+                </div>
+                <div class="card-body p-4">
+                    {% for log in logs %}
+                    <div class="d-flex mb-4 pb-3 {% if not loop.last %}border-bottom{% endif %} {% if loop.index > 5 %}activity-hidden{% endif %}"
+                        data-activity-item>
+                        <div class="avatar-circle bg-gradient-blue text-white me-3 shadow-sm flex-shrink-0"
+                            style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: bold;">
+                            {% if log.get('created_by_name') %}{{ log['created_by_name'][0] }}{% else %}U{% endif %}
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <span class="fw-semibold text-dark">{{ log.get('created_by_name', 'Unknown')
+                                        }}</span>
+                                    <span class="badge 
+                                        {% if log.get('log_type') == 'Contribution' %}bg-primary
+                                        {% elif log.get('log_type') == 'Decision' %}bg-success
+                                        {% elif log.get('log_type') == 'Client Preference' %}bg-info
+                                        {% elif log.get('log_type') == 'Change Request' %}bg-warning text-dark
+                                        {% elif log.get('log_type') == 'Status Update' %}bg-purple
+                                        {% else %}bg-secondary{% endif %} ms-2">
+                                        {{ log.get('log_type', 'Note') }}
+                                    </span>
+                                </div>
+                                <small class="text-muted">{{ log.get('created_at', '') }}</small>
+                            </div>
+                            <p class="mb-0 text-secondary">{{ log.get('content', '') }}</p>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5 text-muted">
+                        <i class="fas fa-inbox fa-3x mb-3 opacity-50"></i>
+                        <p>No activity logged yet.</p>
+                        <small>Post your first update above to get started.</small>
+                    </div>
+                    {% endfor %}
+
+                    {% if logs|length > 5 %}
+                    <div class="text-center mt-3">
+                        <button class="btn btn-outline-primary btn-sm" id="viewAllBtn" onclick="toggleActivityLogs()">
+                            <i class="fas fa-chevron-down me-1"></i> View All ({{ logs|length }} logs)
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Team & Details -->
+        <div class="col-lg-4">
+            <!-- Team Matrix -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-3">
+                    <h5 class="fw-bold mb-0 text-dark"><i class="fas fa-users me-2"></i>Project Team</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table align-middle table-hover mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4 text-muted small fw-bold text-uppercase">Member</th>
+                                    <th class="text-center text-muted small fw-bold text-uppercase">Role</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for member in members %}
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-circle bg-gradient-blue text-white me-3 shadow-sm"
+                                                style="width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: bold;">
+                                                {% if member.get('full_name') %}{{ member['full_name'][0] }}{% else
+                                                %}U{% endif %}
+                                            </div>
+                                            <span class="fw-semibold text-dark">{{ member.get('full_name', 'Unknown')
+                                                }}</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center text-muted">{{ member.get('role_in_project', 'N/A') }}</td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="2" class="text-center text-muted py-4">No team members assigned.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Team Member -->
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-3">
+                    <h6 class="fw-bold mb-0 text-dark">Add Team Member</h6>
+                </div>
+                <div class="card-body p-4">
+                    <form action="{{ url_for('admin.add_project_member', project_id=project.id) }}" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted">Employee</label>
+                            <select name="employee_id" class="form-select" required>
+                                <option value="">Select Employee...</option>
+                                {% for emp in all_employees %}
+                                <option value="{{ emp.get('id', '') }}">{{ emp.get('full_name', 'Unknown') }} ({{
+                                    emp.get('designation', 'N/A') }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted">Role in Project</label>
+                            <input type="text" name="role_in_project" class="form-control"
+                                placeholder="e.g. Lead Developer" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-user-plus me-1"></i> Add to Team
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-gradient-blue {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    }
+
+    .bg-purple {
+        background-color: #8b5cf6;
+    }
+
+    .page-heading {
+        color: #1F4FA3;
+    }
+
+    .hover-lift {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .activity-hidden {
+        display: none !important;
+    }
+</style>
+
+<script>
+    // Toggle Status Dropdown when 'Status Update' is selected
+    const logTypeSelect = document.getElementById('logTypeSelect');
+    const statusDiv = document.getElementById('statusUpdateDiv');
+
+    logTypeSelect.addEventListener('change', function () {
+        if (this.value === 'Status Update') {
+            statusDiv.classList.remove('d-none');
+        } else {
+            statusDiv.classList.add('d-none');
+        }
+    });
+
+    // Toggle Activity Logs visibility
+    function toggleActivityLogs() {
+        // We select ALL hidden items initially to know IF we are in collapsed state
+        // OR we can check the button state.
+
+        // Let's rely on the logs themselves. 
+        // Note: querySelectorAll returns a NodeList of CURRENT elements matching the selector.
+        // If we remove the class, they won't match anymore? 
+        // No, we should select by reference or use a static selector.
+
+        // Better approach: Select ALL logs with data-activity-item, loop through them.
+        const allLogs = document.querySelectorAll('[data-activity-item]');
+        const btn = document.getElementById('viewAllBtn');
+        const icon = btn.querySelector('i');
+
+        // Check if we are currently expanded or collapsed based on the button text or icon
+        const isExpanded = icon.classList.contains('fa-chevron-up');
+
+        if (isExpanded) {
+            // Collapse: Add 'activity-hidden' to items > 5
+            allLogs.forEach((log, index) => {
+                if (index >= 5) {
+                    log.classList.add('activity-hidden');
+                }
+            });
+            icon.className = 'fas fa-chevron-down me-1';
+            btn.innerHTML = icon.outerHTML + ' View All ({{ logs|length }} logs)';
+        } else {
+            // Expand: Remove 'activity-hidden' from all
+            allLogs.forEach(log => {
+                log.classList.remove('activity-hidden');
+            });
+            icon.className = 'fas fa-chevron-up me-1';
+            btn.innerHTML = icon.outerHTML + ' Show Less';
+        }
+    }
+</script>
+
+
+{% endblock %}

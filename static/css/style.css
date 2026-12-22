@@ -1,0 +1,163 @@
+/* Global Styles */
+body {
+    padding-top: 80px;
+    /* Fix Fixed Navbar Overlap */
+    background-color: #f4f6f9;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #1F4FA3 0%, #173A6F 100%);
+    /* Royal to Navy */
+    color: white;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .08);
+}
+
+.btn {
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* Dashboard Specific Styles */
+.dashboard-card {
+    background: #ffffff;
+    border: none;
+    border-top: 4px solid #22C6E8;
+    /* Cyan Accent */
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(31, 79, 163, 0.1);
+    /* Royal Blue Hint */
+}
+
+.dashboard-icon {
+    /* Gradient Text for Icons */
+    background: linear-gradient(135deg, #22C6E8 0%, #1F4FA3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0.9;
+}
+
+.text-royal {
+    color: #1F4FA3 !important;
+}
+
+/* Chatbot Styles */
+#chat-messages {
+    scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+/* Social Icons Footer */
+.social-icon {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.3);
+    /* Pop Effect */
+    color: #22C6E8 !important;
+    /* Cyan Glow */
+    text-shadow: 0 0 10px rgba(34, 198, 232, 0.6);
+}
+
+.social-icon i {
+    transition: color 0.3s ease;
+}
+
+/* Page Heading Styles (Refined & Centered) */
+.page-header-container {
+    position: relative;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    /* Minimal pleasant gap */
+    padding-top: 0;
+    min-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-btn-absolute {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-bottom: 0 !important;
+    /* Override standard mb-3 */
+}
+
+.page-heading {
+    font-family: 'Outfit', sans-serif;
+    color: #1F4FA3;
+    /* Royal Blue */
+    font-weight: 700;
+    font-size: 2.5rem;
+    /* Larger */
+    display: inline-block;
+    border-bottom: 3px solid #1F4FA3;
+    /* Full text underline */
+    padding-bottom: 5px;
+    margin-bottom: 0;
+}
+
+/* Animation Utilities */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.backdrop-blur {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}

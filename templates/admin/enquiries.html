@@ -1,0 +1,372 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}Enterprise Enquiries{% endblock %}
+
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<div>
+    <div class="row mb-5 fade-in-up">
+        <!-- Header -->
+        <div class="page-header-container mb-4">
+            <a href="{{ url_for('admin.dashboard') }}"
+                class="btn btn-outline-primary btn-sm rounded-pill fw-bold back-btn-absolute"
+                style="position: absolute; left: 0;">
+                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+            <h1 class="page-heading">Enterprise Enquiries</h1>
+        </div>
+
+        <!-- Spacing for absolute elements -->
+        <div style="height: 20px;"></div>
+
+        <!-- Styles from Payroll Dashboard for consistency -->
+        <style>
+            .payroll-card {
+                border-radius: 15px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+
+            /* Enhanced Card Borders (Payroll Style) */
+            .card-blue {
+                border: 2px solid #2563eb !important;
+                box-shadow: 0 4px 15px rgba(37, 99, 235, 0.15);
+                transition: transform 0.2s;
+            }
+
+            .card-purple {
+                border: 2px solid #7c3aed !important;
+                box-shadow: 0 4px 15px rgba(124, 58, 237, 0.15);
+                transition: transform 0.2s;
+            }
+
+            .card-green {
+                border: 2px solid #10b981 !important;
+                box-shadow: 0 4px 15px rgba(16, 185, 129, 0.15);
+                transition: transform 0.2s;
+            }
+
+            .card-indigo {
+                border: 2px solid #4f46e5 !important;
+                box-shadow: 0 4px 15px rgba(79, 70, 229, 0.15);
+                transition: transform 0.2s;
+            }
+
+            .card-hover:hover {
+                transform: translateY(-5px);
+            }
+
+            .rounded-4 {
+                border-radius: 1rem !important;
+            }
+
+            .rounded-5 {
+                border-radius: 1.5rem !important;
+            }
+
+            .text-gradient-royal {
+                background: linear-gradient(135deg, #1e3a8a, #4f46e5);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            .bg-gradient-royal {
+                background: linear-gradient(135deg, #1e3a8a, #4f46e5);
+            }
+
+            .nav-pills .nav-link {
+                color: #64748b;
+                background: transparent;
+                transition: all 0.2s;
+            }
+
+            .nav-pills .nav-link:hover {
+                color: #1e293b;
+                background: #f1f5f9;
+            }
+
+            .nav-pills .nav-link.active {
+                background: #1e3a8a;
+                color: white;
+                box-shadow: 0 4px 6px -1px rgba(30, 58, 138, 0.3);
+            }
+
+            .nav-pills .nav-link.active .badge {
+                background: rgba(255, 255, 255, 0.2) !important;
+                color: white !important;
+            }
+
+            .fade-in-up {
+                animation: fadeInUp 0.5s ease-out forwards;
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            @keyframes fadeInUp {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .hover-scale:hover {
+                transform: scale(1.05);
+                background-color: #eff6ff !important;
+            }
+        </style>
+
+        <!-- Stats Cards (Payroll Style: Icon -> Title -> Value) -->
+        <!-- Order: Blue, Purple, Green, Indigo -->
+        <div class="row g-4 mb-5 fade-in-up" style="animation-delay: 0.1s;">
+            <!-- Card 1: Total Enquiries (Blue) -->
+            <div class="col-md-3">
+                <div class="card h-100 rounded-5 card-blue p-3 bg-white card-hover">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary">
+                            <i class="fas fa-inbox fa-lg"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold text-dark mt-2">Total Enquiries</h5>
+                    <p class="h3 fw-bold text-primary mb-0">{{ stats.total or 0 }}</p>
+                </div>
+            </div>
+
+            <!-- Card 2: New Requests (Purple) -->
+            <div class="col-md-3">
+                <div class="card h-100 rounded-5 card-purple p-3 bg-white card-hover">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary"
+                            style="background-color: #ede9fe !important; color: #7c3aed !important;">
+                            <i class="fas fa-star fa-lg"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold text-dark mt-2">New Requests</h5>
+                    <p class="h3 fw-bold text-dark mb-0" style="color: #7c3aed !important;">{{
+                        stats.by_status.get('New', 0)
+                        }}</p>
+                </div>
+            </div>
+
+            <!-- Card 3: Scheduled (Green) -->
+            <div class="col-md-3">
+                <div class="card h-100 rounded-5 card-green p-3 bg-white card-hover">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary"
+                            style="background-color: #d1fae5 !important; color: #10b981 !important;">
+                            <i class="fas fa-calendar-check fa-lg"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold text-dark mt-2">Scheduled</h5>
+                    <p class="h3 fw-bold text-dark mb-0" style="color: #10b981 !important;">{{
+                        stats.by_status.get('Meeting Scheduled', 0) }}</p>
+                </div>
+            </div>
+
+            <!-- Card 4: Closed Deals (Indigo) -->
+            <div class="col-md-3">
+                <div class="card h-100 rounded-5 card-indigo p-3 bg-white card-hover">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary"
+                            style="background-color: #e0e7ff !important; color: #4f46e5 !important;">
+                            <i class="fas fa-check-circle fa-lg"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold text-dark mt-2">Closed Deals</h5>
+                    <p class="h3 fw-bold text-dark mb-0" style="color: #4f46e5 !important;">{{
+                        stats.by_status.get('Closed',
+                        0) }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Smart Filter Toolbar -->
+        <div class="d-flex justify-content-center mb-4 fade-in-up" style="animation-delay: 0.2s;">
+            <div class="bg-white shadow-sm rounded-pill p-1 d-inline-flex align-items-center border">
+                <button
+                    class="nav-link active rounded-pill px-4 py-2 fw-bold d-flex align-items-center gap-2 transition-all"
+                    data-filter="all" onclick="filterByStatus('all')">
+                    All Enquiries
+                </button>
+                <div class="vr mx-1 text-muted opacity-25"></div>
+                <button class="nav-link rounded-pill px-4 py-2 fw-bold d-flex align-items-center gap-2 transition-all"
+                    data-filter="New" onclick="filterByStatus('New')">
+                    <span
+                        class="d-flex align-items-center justify-content-center bg-purple-subtle text-purple rounded-circle"
+                        style="width: 8px; height: 8px;"></span>
+                    New
+                    <span class="badge bg-light text-dark ms-1 rounded-pill border">{{ stats.by_status.get('New', 0)
+                        }}</span>
+                </button>
+                <button class="nav-link rounded-pill px-4 py-2 fw-bold d-flex align-items-center gap-2 transition-all"
+                    data-filter="Meeting Scheduled" onclick="filterByStatus('Meeting')">
+                    <span
+                        class="d-flex align-items-center justify-content-center bg-success-subtle text-success rounded-circle"
+                        style="width: 8px; height: 8px;"></span>
+                    Meetings
+                </button>
+                <button class="nav-link rounded-pill px-4 py-2 fw-bold d-flex align-items-center gap-2 transition-all"
+                    data-filter="Closed" onclick="filterByStatus('Closed')">
+                    <span
+                        class="d-flex align-items-center justify-content-center bg-indigo-subtle text-indigo rounded-circle"
+                        style="width: 8px; height: 8px;"></span>
+                    Closed
+                </button>
+            </div>
+        </div>
+
+        <!-- Custom CSS for Filter Bar -->
+        <style>
+            .nav-link {
+                color: #64748b;
+                font-size: 0.9rem;
+                transition: all 0.3s ease;
+            }
+
+            .nav-link:hover {
+                color: #1e3a8a;
+                background-color: #f8fafc;
+            }
+
+            .nav-link.active {
+                background-color: #1e3a8a !important;
+                color: #ffffff !important;
+                box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+            }
+
+            .nav-link.active .badge {
+                background-color: rgba(255, 255, 255, 0.2) !important;
+                color: #ffffff !important;
+                border-color: transparent !important;
+            }
+
+            .bg-purple-subtle {
+                background-color: #f3e8ff;
+            }
+
+            .text-purple {
+                color: #7e22ce;
+            }
+
+            .bg-indigo-subtle {
+                background-color: #e0e7ff;
+            }
+
+            .text-indigo {
+                color: #4338ca;
+            }
+        </style>
+
+        <!-- 3. Enquiries Table -->
+        <div class="card border-0 shadow-sm fade-in-up"
+            style="animation-delay: 0.3s; border-radius: 16px; overflow: hidden;">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="enquiriesTable">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="py-3 ps-4 text-uppercase text-muted fw-bold small">Company & Contact</th>
+                            <th class="py-3 text-uppercase text-muted fw-bold small">Project Type</th>
+                            <th class="py-3 text-uppercase text-muted fw-bold small">Status</th>
+                            <th class="py-3 text-uppercase text-muted fw-bold small">Date</th>
+                            <th class="py-3 pe-4 text-end text-uppercase text-muted fw-bold small">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="border-top-0">
+                        {% for enquiry in enquiries %}
+                        <tr class="search-item" data-status="{{ enquiry.status }}">
+                            <td class="ps-4 py-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-circle bg-gradient-royal text-white rounded-circle d-flex align-items-center justify-content-center me-3 shadow-sm"
+                                        style="width: 45px; height: 45px; font-size: 1.1rem; font-weight: bold;">
+                                        {{ enquiry.contact_person[:1] }}{{ enquiry.company_name[:1] }}
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold text-dark mb-0">{{ enquiry.company_name }}</h6>
+                                        <div class="text-muted small">
+                                            <i class="fas fa-user me-1 text-primary-subtle"></i>{{
+                                            enquiry.contact_person }}
+                                            <span class="mx-1">•</span> <span
+                                                class="badge bg-light text-secondary border">{{ enquiry.industry
+                                                }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="fw-medium text-dark">{{ enquiry.project_type }}</span>
+                            </td>
+                            <td>
+                                {% if enquiry.status == 'New' %}
+                                <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2"><i
+                                        class="fas fa-star me-1"></i>New</span>
+                                {% elif enquiry.status == 'Contacted' %}
+                                <span
+                                    class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">Contacted</span>
+                                {% elif enquiry.status == 'Meeting Scheduled' %}
+                                <span class="badge bg-purple-subtle text-purple rounded-pill px-3 py-2"><i
+                                        class="fas fa-calendar-check me-1"></i>Scheduled</span>
+                                {% elif enquiry.status == 'Closed' %}
+                                <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2"><i
+                                        class="fas fa-check-circle me-1"></i>Closed</span>
+                                {% else %}
+                                <span class="badge bg-secondary-subtle text-secondary rounded-pill px-3 py-2">{{
+                                    enquiry.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="text-muted small fw-medium">
+                                    <i class="far fa-clock me-1"></i>{{ enquiry.created_at[:10] if enquiry.created_at
+                                    else
+                                    'Recent' }}
+                                </div>
+                            </td>
+                            <td class="pe-4 text-end">
+                                <a href="{{ url_for('admin.enquiry_detail', enquiry_id=enquiry.id) }}"
+                                    class="btn btn-sm btn-light text-primary fw-bold rounded-pill px-4 shadow-sm hover-scale">
+                                    View Details
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <div class="text-muted opacity-50 mb-2">
+                                    <i class="fas fa-inbox fa-3x"></i>
+                                </div>
+                                <h5 class="fw-bold text-muted">No enquiries found</h5>
+                                <p class="text-secondary small">New enquiries will appear here.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Filter Functionality
+        function filterByStatus(status) {
+            // Update Active Tab
+            document.querySelectorAll('.nav-link').forEach(btn => btn.classList.remove('active'));
+            // Find the button that was clicked or corresponds to the status
+            const activeBtn = document.querySelector(`button[data-filter="${status === 'Meeting' ? 'Meeting Scheduled' : status}"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            const rows = document.querySelectorAll('.search-item');
+
+            rows.forEach(row => {
+                const rowStatus = row.getAttribute('data-status');
+
+                if (status === 'all') {
+                    row.style.display = '';
+                } else if (status === 'Meeting' && rowStatus === 'Meeting Scheduled') {
+                    row.style.display = '';
+                } else if (rowStatus === status) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+    {% endblock %}

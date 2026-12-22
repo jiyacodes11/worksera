@@ -1,0 +1,198 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}Enquiry Details - {{ enquiry.company_name }}{% endblock %}
+
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<div>
+    <div class="row fade-in-up">
+        <!-- Header -->
+        <div class="page-header-container mb-4">
+            <a href="{{ url_for('admin.enquiries') }}"
+                class="btn btn-outline-primary btn-sm rounded-pill fw-bold back-btn-absolute"
+                style="position: absolute; left: 0;">
+                <i class="fas fa-arrow-left me-2"></i>Back to Enquiries
+            </a>
+            <h1 class="page-heading">Enquiry Details</h1>
+
+            <!-- Status Badge (Absolute Right) -->
+            <div style="position: absolute; right: 0; top: 0;">
+                <span
+                    class="badge bg-{{ 'success' if enquiry.status == 'Closed' else 'primary' }} fs-6 px-3 py-2 rounded-pill shadow-sm">
+                    {{ enquiry.status }}
+                </span>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-4">Project Requirements</h5>
+                        <div class="p-4 bg-light rounded-4 mb-4">
+                            <p class="text-muted mb-0" style="white-space: pre-line;">{{ enquiry.requirement_description
+                                or
+                                'No requirements provided.' }}</p>
+                        </div>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <h6 class="text-uppercase text-muted fw-bold small mb-2">Project Type</h6>
+                                <p class="fw-bold mb-0"><i class="fas fa-code me-2 text-primary"></i>{{
+                                    enquiry.project_type
+                                    }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-uppercase text-muted fw-bold small mb-2">Industry</h6>
+                                <p class="fw-bold mb-0"><i class="fas fa-building me-2 text-primary"></i>{{
+                                    enquiry.industry
+                                    }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-uppercase text-muted fw-bold small mb-2">Budget Range</h6>
+                                <p class="fw-bold mb-0"><i class="fas fa-coins me-2 text-warning"></i>{{
+                                    enquiry.budget_range or 'Not specified' }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-uppercase text-muted fw-bold small mb-2">Timeline</h6>
+                                <p class="fw-bold mb-0"><i class="far fa-clock me-2 text-info"></i>{{ enquiry.timeline
+                                    or
+                                    'Flexible' }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-uppercase text-muted fw-bold small mb-2">Company Size</h6>
+                                <p class="fw-bold mb-0"><i class="fas fa-users me-2 text-secondary"></i>{{
+                                    enquiry.company_size or 'Unknown' }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-uppercase text-muted fw-bold small mb-2">Current Tech</h6>
+                                <p class="fw-bold mb-0"><i class="fas fa-laptop-code me-2 text-dark"></i>{{
+                                    enquiry.current_tech or 'None' }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-uppercase text-muted fw-bold small mb-2">Enquiry Date</h6>
+                                <p class="fw-bold mb-0"><i class="far fa-calendar-alt me-2 text-muted"></i>{{
+                                    enquiry.created_at[:10] }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Contact Info -->
+                <div class="card border-0 shadow-sm rounded-4 mb-3">
+                    <div class="card-body p-3">
+                        <h5 class="fw-bold mb-3">Contact Information</h5>
+
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="avatar-circle bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3"
+                                style="width: 45px; height: 45px; font-size: 1.1rem;">
+                                {{ enquiry.contact_person[:1] }}
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0">{{ enquiry.contact_person }}</h6>
+                                <small class="text-muted">{{ enquiry.job_title or 'Contact Person' }}</small>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <div class="d-flex align-items-center p-2 bg-light rounded-3">
+                                <i class="fas fa-envelope text-muted me-3 ms-1"></i>
+                                <div class="overflow-hidden">
+                                    <small class="text-muted d-block" style="font-size: 0.75rem;">Email</small>
+                                    <span class="text-dark fw-bold text-truncate d-block">{{ enquiry.business_email
+                                        }}</span>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center p-2 bg-light rounded-3">
+                                <i class="fas fa-phone text-muted me-3 ms-1"></i>
+                                <div>
+                                    <small class="text-muted d-block" style="font-size: 0.75rem;">Phone</small>
+                                    <span class="text-dark fw-bold">{{ enquiry.phone_number }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-4">Actions</h5>
+
+                        <!-- Schedule Meeting Button -->
+                        <button type="button" class="btn btn-primary w-100 mb-3 rounded-pill" data-bs-toggle="modal"
+                            data-bs-target="#scheduleMeetingModal">
+                            <i class="fas fa-calendar-alt me-2"></i>Schedule Meeting
+                        </button>
+
+                        <!-- Status Update Form -->
+                        <form action="{{ url_for('admin.update_enquiry_status', enquiry_id=enquiry.id) }}"
+                            method="POST">
+                            <label class="form-label small text-muted fw-bold">Update Status</label>
+                            <div class="input-group">
+                                <select name="status" class="form-select rounded-start-pill">
+                                    <option value="New" {{ 'selected' if enquiry.status=='New' }}>New</option>
+                                    <option value="Contacted" {{ 'selected' if enquiry.status=='Contacted' }}>Contacted
+                                    </option>
+                                    <option value="Meeting Scheduled" {{ 'selected' if
+                                        enquiry.status=='Meeting Scheduled' }}>Meeting Scheduled</option>
+                                    <option value="Proposal Sent" {{ 'selected' if enquiry.status=='Proposal Sent' }}>
+                                        Proposal Sent</option>
+                                    <option value="Negotiation" {{ 'selected' if enquiry.status=='Negotiation' }}>
+                                        Negotiation</option>
+                                    <option value="Closed" {{ 'selected' if enquiry.status=='Closed' }}>Closed (Won)
+                                    </option>
+                                    <option value="Lost" {{ 'selected' if enquiry.status=='Lost' }}>Closed (Lost)
+                                    </option>
+                                </select>
+                                <button type="submit" class="btn btn-outline-secondary rounded-end-pill">Update</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Schedule Meeting Modal -->
+<div class="modal fade" id="scheduleMeetingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form action="{{ url_for('admin.schedule_meeting', enquiry_id=enquiry.id) }}" method="POST">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Schedule Consultation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" name="meeting_date" class="form-control" required min="{{ get_today_date }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Time</label>
+                        <input type="time" name="meeting_time" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mode</label>
+                        <select name="meeting_mode" class="form-select">
+                            <option value="Video Call" selected>Video Call (Zoom/Meet)</option>
+                            <option value="Phone Call">Phone Call</option>
+                            <option value="In-Person">In-Person Visit</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Confirm & Send Email</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

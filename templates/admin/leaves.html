@@ -1,0 +1,72 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}Leave Requests - WorksEra{% endblock %}
+
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<div class="container">
+    <div class="page-header-container mb-4">
+        <a href="{{ url_for('admin.dashboard') }}"
+            class="btn btn-outline-primary btn-sm rounded-pill fw-bold back-btn-absolute">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+        </a>
+        <h1 class="page-heading">Leave Management</h1>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Employee</th>
+                            <th>Type</th>
+                            <th>Dates</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for leave in leaves %}
+                        <tr>
+                            <td class="fw-bold">{{ leave.full_name }}</td>
+                            <td>{{ leave.leave_type }}</td>
+                            <td>{{ leave.start_date }} to {{ leave.end_date }}</td>
+                            <td>{{ leave.reason }}</td>
+                            <td>
+                                {% if leave.status == 'Approved' %}
+                                <span class="badge bg-success">Approved</span>
+                                {% elif leave.status == 'Rejected' %}
+                                <span class="badge bg-danger">Rejected</span>
+                                {% else %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if leave.status == 'Pending' %}
+                                <a href="{{ url_for('admin.approve_leave', leave_id=leave.id, action='approve') }}"
+                                    class="btn btn-success btn-sm me-1" title="Approve">
+                                    <i class="fas fa-check"></i>
+                                </a>
+                                <a href="{{ url_for('admin.approve_leave', leave_id=leave.id, action='reject') }}"
+                                    class="btn btn-danger btn-sm" title="Reject">
+                                    <i class="fas fa-times"></i>
+                                </a>
+                                {% else %}
+                                <span class="text-muted small">--</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">No leave requests.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'common/base.html' %}
+
+{% block title %}Privacy Policy - WorksEra{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a href="{{ url_for('public.home') }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+            <i class="fas fa-arrow-left me-2"></i>Back to Home
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="fw-bold mb-4">Privacy Policy</h1>
+            <p class="text-muted mb-5">Last updated: February 2026</p>
+
+            <div class="mb-4">
+                <h4 class="fw-bold">1. Information We Collect</h4>
+                <p>We collect information you provide directly to us, such as when you create an account, submit a job
+                    application, or contact us for support.</p>
+            </div>
+
+            <div class="mb-4">
+                <h4 class="fw-bold">2. How We Use Information</h4>
+                <p>We use your information to provide, maintain, and improve our services, process job applications, and
+                    communicate with you.</p>
+            </div>
+
+            <div class="mb-4">
+                <h4 class="fw-bold">3. Data Security</h4>
+                <p>We implement reasonable security measures to protect your personal information from unauthorized
+                    access or disclosure.</p>
+            </div>
+
+            <div class="mb-4">
+                <h4 class="fw-bold">4. Contact Us</h4>
+                <p>If you have questions about this policy, please contact us at <a
+                        href="mailto:worksera15@gmail.com">worksera15@gmail.com</a>.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

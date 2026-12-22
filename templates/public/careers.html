@@ -1,0 +1,281 @@
+{% extends 'common/base.html' %}
+{% block title %}Careers at WorksEra{% endblock %}
+
+{% block content %}
+<!-- 1. Split Hero Section -->
+<div class="container py-5 mb-5">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+            <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2 rounded-pill fw-bold">JOIN THE TEAM</span>
+            <h1 class="display-3 fw-bold mb-4">Build the <span class="text-primary text-decoration-underline"
+                    style="text-decoration-thickness: 4px; text-underline-offset: 8px;">Future</span> of Work.</h1>
+            <p class="lead text-muted mb-4 opacity-75">Join a team of visionaries, engineers, and creators who are
+                shaping the future of enterprise technology. At WorksEra, you’ll work on meaningful challenges, build
+                scalable systems, and contribute to products used by organizations around the world.</p>
+            <div class="d-flex gap-3">
+                <a href="#open-positions" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">View Openings</a>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="position-relative rounded-4 overflow-hidden shadow-lg border border-3 border-light">
+                <img src="{{ url_for('static', filename='images/careers_hero.jpg') }}" class="img-fluid w-100"
+                    alt="WorksEra Team" style="object-fit: cover; min-height: 400px;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. Why WorksEra? (Culture Grid) -->
+<div class="container mb-5 pb-5">
+    <div class="text-center mb-5">
+        <h6 class="text-uppercase fw-bold text-primary mb-2" style="letter-spacing: 1px;">Why Join Us?</h6>
+        <h2 class="fw-bold text-gradient-royal" style="font-size: 2.5rem;">More than just a job</h2>
+    </div>
+
+    <div class="row g-4">
+        <!-- 1. Growth -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4 card-gradient-blue"
+                style="background: #f8fafc; border-radius: 20px;">
+                <div class="icon-box bg-primary-gradient mb-4 text-white rounded-3 d-flex align-items-center justify-content-center shadow-sm"
+                    style="width: 50px; height: 50px;">
+                    <i class="fas fa-chart-line fa-lg"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Rapid Growth</h4>
+                <p class="text-muted small">Accelerate your career with mentorship, learning budgets, and clear
+                    progression paths in a high-growth environment.</p>
+            </div>
+        </div>
+        <!-- 2. Impact -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4 card-gradient-purple"
+                style="background: #faf5ff; border-radius: 20px;">
+                <div class="icon-box bg-purple-gradient mb-4 text-white rounded-3 d-flex align-items-center justify-content-center shadow-sm"
+                    style="width: 50px; height: 50px;">
+                    <i class="fas fa-globe fa-lg"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Global Impact</h4>
+                <p class="text-muted small">Work on enterprise-scale solutions used by Fortune 500 companies around the
+                    world to transform their operations.</p>
+            </div>
+        </div>
+        <!-- 3. Balance -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4 card-gradient-green"
+                style="background: #f0fdf4; border-radius: 20px;">
+                <div class="icon-box bg-success-gradient mb-4 text-white rounded-3 d-flex align-items-center justify-content-center shadow-sm"
+                    style="width: 50px; height: 50px;">
+                    <i class="fas fa-heart fa-lg"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Health & Balance</h4>
+                <p class="text-muted small">We prioritize well-being with flexible remote work policies, comprehensive
+                    health benefits, and generous PTO.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 3. Job Listings -->
+<div class="container mb-5" id="open-positions">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-gradient-royal mb-4" style="font-size: 3.5rem;">Open Positions</h2>
+
+        <!-- Filter Buttons -->
+        <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <button class="btn btn-outline-primary rounded-pill px-4 py-2 fw-bold filter-btn active"
+                data-department="all">All Roles</button>
+            {% for department in departments %}
+            <button class="btn btn-outline-primary rounded-pill px-4 py-2 fw-bold filter-btn"
+                data-department="{{ department }}">{{ department }}</button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-11">
+            {% for department, roles in roles_by_department.items() %}
+            <div class="department-section mb-5" data-department="{{ department }}">
+                <h4 class="fw-bold text-primary mb-4 ps-3 border-start border-4 border-primary">{{ department }}</h4>
+                <div class="row g-4">
+                    {% for role in roles %}
+                    <div class="col-lg-6 col-md-6 job-card" data-department="{{ department }}">
+                        <div class="card shadow-sm h-100 border-0 hover-lift"
+                            style="border-radius: 16px; transition: transform 0.2s;">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h5 class="fw-bold mb-1 text-dark">{{ role.title }}</h5>
+                                        <div class="d-flex gap-2 align-items-center">
+                                            <span class="badge bg-light text-secondary border"><i
+                                                    class="fas fa-map-marker-alt me-1"></i>Remote</span>
+                                            <small class="text-muted">• {{ role.department }}</small>
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-primary-subtle text-primary rounded-pill px-3">{{
+                                        role.salary_range }}</span>
+                                </div>
+                                <p class="text-muted small mb-4 line-clamp-2">{{ role.description }}</p>
+
+                                <div
+                                    class="d-flex align-items-center justify-content-between pt-3 border-top border-light">
+                                    <small class="fw-bold text-secondary">Full Time</small>
+                                    <button class="btn btn-primary btn-sm rounded-pill px-4 fw-bold shadow-sm"
+                                        data-bs-toggle="modal" data-bs-target="#applyModal" data-role-id="{{ role.id }}"
+                                        data-role-title="{{ role.title }}">
+                                        Apply Now <i class="fas fa-arrow-right ms-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Application Modal -->
+<div class="modal fade" id="applyModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header border-0 bg-primary text-white">
+                <h5 class="modal-title fw-bold"><i class="fas fa-paper-plane me-2"></i>Apply for Position</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ url_for('public.careers') }}" method="POST" enctype="multipart/form-data">
+                <div class="modal-body p-4">
+                    <div class="alert alert-primary bg-primary-subtle border-0 d-flex align-items-center mb-4">
+                        <i class="fas fa-info-circle text-primary me-3 fa-lg"></i>
+                        <div>
+                            <small class="text-muted d-block uppercase fw-bold" style="font-size: 0.7rem;">APPLYING
+                                FOR</small>
+                            <strong class="text-primary" id="selectedRole">Position Name</strong>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="applied_for_role_id" id="roleIdInput">
+
+                    <div class="form-floating mb-3">
+                        <input type="text" name="full_name" class="form-control" id="floatingName"
+                            placeholder="John Doe" required>
+                        <label for="floatingName">Full Name</label>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="email" name="email" class="form-control" id="floatingEmail"
+                                    placeholder="name@example.com" required>
+                                <label for="floatingEmail">Email</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="tel" name="phone" class="form-control" id="floatingPhone"
+                                    placeholder="Phone" required>
+                                <label for="floatingPhone">Phone</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">Resume / CV (PDF)</label>
+                        <input type="file" name="resume" class="form-control" accept=".pdf" required>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 px-4 pb-4">
+                    <button type="button" class="btn btn-light text-muted" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary px-4 fw-bold rounded-pill">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .text-gradient-royal {
+        background: linear-gradient(135deg, #1e3a8a, #4f46e5);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-5px) !important;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    .card-gradient-blue {
+        border-top: 4px solid #3b82f6 !important;
+    }
+
+    .card-gradient-purple {
+        border-top: 4px solid #8b5cf6 !important;
+    }
+
+    .card-gradient-green {
+        border-top: 4px solid #10b981 !important;
+    }
+
+    .bg-primary-gradient {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+    }
+
+    .bg-purple-gradient {
+        background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    }
+
+    .bg-success-gradient {
+        background: linear-gradient(135deg, #10b981, #059669);
+    }
+</style>
+
+<script>
+    // Keep existing filter logic
+    document.addEventListener('DOMContentLoaded', function () {
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const jobCards = document.querySelectorAll('.job-card');
+        const departmentSections = document.querySelectorAll('.department-section');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                filterBtns.forEach(b => b.classList.remove('active', 'btn-primary', 'text-white'));
+                filterBtns.forEach(b => b.classList.add('btn-outline-primary'));
+
+                this.classList.remove('btn-outline-primary');
+                this.classList.add('active', 'btn-primary', 'text-white');
+
+                const selectedDept = this.dataset.department;
+
+                if (selectedDept === 'all') {
+                    jobCards.forEach(card => card.style.display = 'block');
+                    departmentSections.forEach(section => section.style.display = 'block');
+                } else {
+                    jobCards.forEach(card => card.style.display = 'none');
+                    departmentSections.forEach(section => section.style.display = 'none');
+
+                    jobCards.forEach(card => {
+                        if (card.dataset.department === selectedDept) card.style.display = 'block';
+                    });
+                    departmentSections.forEach(section => {
+                        if (section.dataset.department === selectedDept) section.style.display = 'block';
+                    });
+                }
+            });
+        });
+
+        // Modal role selection
+        const applyModal = document.getElementById('applyModal');
+        applyModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            const roleId = button.getAttribute('data-role-id');
+            const roleTitle = button.getAttribute('data-role-title');
+
+            document.getElementById('roleIdInput').value = roleId;
+            document.getElementById('selectedRole').textContent = roleTitle;
+        });
+    });
+</script>
+{% endblock %}

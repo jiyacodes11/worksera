@@ -1,0 +1,375 @@
+{% extends 'common/base.html' %}
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<!-- 1. Hero Section: "Empowering the Future" -->
+<div class="container py-5 mb-5">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+            <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-1 rounded-pill mb-3">
+                <i class="fas fa-bolt me-2"></i> WELCOME TO WORKSERA
+            </span>
+            <h1 class="display-3 fw-bold mb-4" style="line-height: 1.2;">
+                Empowering the <span class="text-primary text-decoration-underline"
+                    style="text-decoration-thickness: 4px; text-underline-offset: 8px;">Future</span> of Work
+            </h1>
+            <br><br>
+            <p class="lead text-muted mb-4 opacity-75" style="font-size: 1.25rem;">
+                WorksEra is a next-generation professional collaboration platform designed to transform the way teams
+                plan, execute and deliver work. Built on a foundation of innovation, scalability and structured
+                workflows, WorksEra enables organizations to operate with clarity, efficiency and precision.
+            </p>
+
+        </div>
+        <div class="col-lg-6">
+            <div class="position-relative rounded-4 overflow-hidden shadow-lg border border-3 border-light">
+                <!-- Hero Image: WorksEra Full Branding with Gradient Border -->
+                <!-- Hero Image: WorksEra Full Branding with Hover Effect -->
+                <div
+                    class="brand-hero-card bg-white rounded-4 shadow-lg d-flex align-items-center justify-content-center p-5 position-relative overflow-hidden">
+                    <div class="brand-glow"></div>
+                    <img src="{{ url_for('static', filename='images/logo_full.png') }}" alt="WorksEra Full Branding"
+                        class="img-fluid position-relative z-1"
+                        style="width: 100%; max-width: 450px; object-fit: contain; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. Our Journey Section -->
+<div id="journey" class="bg-light py-5 mb-5 rounded-4 mx-3 mx-lg-5 border">
+    <div class="container px-4 px-lg-5">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mb-4 mb-lg-0">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h2 class="fw-bold text-gradient-royal mb-0" style="font-size: 3.5rem;">Our Journey</h2>
+                    <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1">EST. 2015</span>
+                </div>
+                <p class="text-secondary lead mb-4" style="line-height: 1.8;">
+                    WorksEra was founded with a clear <strong>technological vision</strong>: to engineer systems that
+                    elevate how
+                    professionals collaborate and execute work. What began as a focused initiative has grown into a
+                    scalable, enterprise-ready platform built on structured design, robust architecture, and continuous
+                    innovation.
+
+                    Today, the platform empowers teams
+                    worldwide with the reliability, clarity, and efficiency required to operate at scale in modern,
+                    technology-driven environments.
+                </p>
+            </div>
+            <div class="col-lg-3 offset-lg-1 border-start border-2 ps-lg-5">
+                <div class="mb-5">
+                    <h2 class="display-4 fw-bold text-primary mb-0">500+</h2>
+                    <small class="text-uppercase text-muted fw-bold tracking-wider">Global Teams</small>
+                </div>
+                <div>
+                    <h2 class="display-4 fw-bold text-success mb-0">24/7</h2>
+                    <small class="text-uppercase text-muted fw-bold tracking-wider">Expert Support</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 3. Mission & Vision Cards -->
+<div class="container mb-5 py-5">
+    <div class="row g-4 justify-content-center">
+        <!-- Mission -->
+        <div class="col-lg-6">
+            <div class="card h-100 shadow-hover rounded-4 overflow-hidden bg-white border border-2 border-primary">
+                <div class="card-body p-4 p-lg-5">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="icon-square bg-primary-subtle text-primary rounded-3 p-3">
+                            <i class="fas fa-rocket fa-2x"></i>
+                        </div>
+                        <h3 class="fw-bold mb-0">Our Mission</h3>
+                    </div>
+                    <p class="text-muted mb-0">
+                        To provide the structural integrity needed for modern teams to scale efficiently. We believe
+                        that clarity in design leads to clarity in execution and long-term success.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- Vision -->
+        <div class="col-lg-6">
+            <div class="card h-100 shadow-hover rounded-4 overflow-hidden bg-white border border-2 border-success">
+                <div class="card-body p-4 p-lg-5">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="icon-square bg-success-subtle text-success rounded-3 p-3">
+                            <i class="fas fa-eye fa-2x"></i>
+                        </div>
+                        <h3 class="fw-bold mb-0">Our Vision</h3>
+                    </div>
+                    <p class="text-muted mb-0">
+                        To become the global standard for professional digital workspaces, where every pixel serves a
+                        purpose and every interaction builds genuine value for the user.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 4. Core Values Grid -->
+<div class="container mb-5 pb-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-gradient-royal" style="font-size: 3.5rem;">Core Values</h2>
+    </div>
+
+    <div class="row g-4">
+        <!-- 1. Structure (Indigo) -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 p-4 border-0 card-gradient-indigo shadow-sm hover-lift text-center">
+                <div class="mx-auto mb-4 icon-circle bg-indigo-gradient text-white shadow-sm">
+                    <i class="fas fa-th-large fa-lg"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Structure</h4>
+                <p class="text-muted small mb-0">Order is the foundation of creativity and growth.</p>
+            </div>
+        </div>
+        <!-- 2. Efficiency (Teal) -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 p-4 border-0 border-top-teal shadow-sm hover-lift text-center">
+                <div class="mx-auto mb-4 icon-circle bg-teal-gradient text-white shadow-sm">
+                    <i class="fas fa-bolt fa-lg"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Efficiency</h4>
+                <p class="text-muted small mb-0">Removing friction from every professional workflow.</p>
+            </div>
+        </div>
+        <!-- 3. Collaboration (Purple) -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 p-4 border-0 card-gradient-purple shadow-sm hover-lift text-center">
+                <div class="mx-auto mb-4 icon-circle bg-purple-gradient text-white shadow-sm">
+                    <i class="fas fa-users fa-lg"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Collaboration</h4>
+                <p class="text-muted small mb-0">Built for humans, powered by cutting-edge technology.</p>
+            </div>
+        </div>
+        <!-- 4. Integrity (Indigo) -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 p-4 border-0 card-gradient-indigo shadow-sm hover-lift text-center">
+                <div class="mx-auto mb-4 icon-circle bg-indigo-gradient text-white shadow-sm">
+                    <i class="fas fa-check-circle fa-lg"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Integrity</h4>
+                <p class="text-muted small mb-0">Design that you can trust completely, every single day.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- 5. Existing Gallery/Carousel Section (Retained) -->
+<div class="container mb-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-gradient-royal " style="font-size: 3.5rem; letter-spacing: 2px;">Life at
+            WorksEra</h2>
+        <p class="lead text-muted">A glimpse into our world.</p>
+    </div>
+
+    <!-- HTML5 Native CSS Scroll Snap Carousel -->
+    <div class="gallery-container shadow-lg rounded-3 border">
+        <div class="carousel-track">
+            <!-- Image 1 -->
+            <div class="carousel-slide">
+                <img src="{{ url_for('static', filename='images/c6.png') }}" alt="Slide 1">
+            </div>
+            <!-- Image 2 -->
+            <div class="carousel-slide">
+                <img src="{{ url_for('static', filename='images/c2.png') }}" alt="Slide 2">
+            </div>
+            <!-- Image 3 -->
+            <div class="carousel-slide">
+                <img src="{{ url_for('static', filename='images/c3.png') }}" alt="Slide 3">
+            </div>
+            <!-- Image 4 -->
+            <div class="carousel-slide">
+                <img src="{{ url_for('static', filename='images/c4.png') }}" alt="Slide 4">
+            </div>
+            <!-- Image 5 -->
+            <div class="carousel-slide">
+                <img src="{{ url_for('static', filename='images/c5.png') }}" alt="Slide 5">
+            </div>
+            <!-- Image 6 -->
+            <div class="carousel-slide">
+                <img src="{{ url_for('static', filename='images/c1.png') }}" alt="Slide 6">
+            </div>
+            <!-- Image 7 -->
+            <div class="carousel-slide">
+                <img src="{{ url_for('static', filename='images/c7.png') }}" alt="Slide 7">
+            </div>
+        </div>
+        <div class="carousel-instructions text-center mt-3 text-muted bg-light py-2 rounded-bottom">
+            <small><i class="fas fa-arrows-alt-h me-2"></i> Scroll or Swipe to explore</small>
+        </div>
+    </div>
+</div>
+
+
+
+<style>
+    /* Hero Brand Card Styles */
+    /* Hero Brand Card Styles */
+    /* Custom Gradients & Utilities for Bento Grid - Ported from Home */
+    .bg-teal-gradient {
+        background: linear-gradient(135deg, #22d3ee, #06b6d4);
+    }
+
+    .bg-indigo-gradient {
+        background: linear-gradient(135deg, #4338ca, #312e81);
+    }
+
+    .bg-purple-gradient {
+        background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    }
+
+    .bg-pink-gradient {
+        background: linear-gradient(135deg, #d946ef, #c026d3);
+    }
+
+    .border-top-teal {
+        border-top: 4px solid #06b6d4 !important;
+    }
+
+    .card-gradient-indigo {
+        border-top: 4px solid #4338ca !important;
+    }
+
+    .card-gradient-purple {
+        border-top: 4px solid #8b5cf6 !important;
+    }
+
+    .card-gradient-pink {
+        border-top: 4px solid #d946ef !important;
+    }
+
+    /* Hero Brand Card Styles */
+    .brand-hero-card {
+        min-height: 400px;
+        /* Increased height for larger image */
+        position: relative;
+        z-index: 1;
+
+        /* Gradient Border */
+        border: 4px solid transparent;
+        background: linear-gradient(#fff, #fff) padding-box,
+            linear-gradient(135deg, #22C6E8 0%, #1F4FA3 100%) border-box;
+
+        transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        /* Base shadow */
+    }
+
+
+
+    .brand-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 120%;
+        height: 120%;
+        background: radial-gradient(circle, rgba(34, 198, 232, 0.08) 0%, rgba(255, 255, 255, 0) 60%);
+        opacity: 0;
+        transition: opacity 0.6s ease;
+        pointer-events: none;
+    }
+
+    .brand-hero-card:hover .brand-glow {
+        opacity: 1;
+    }
+
+    .text-gradient-royal {
+        background: linear-gradient(135deg, #1e3a8a, #4f46e5);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+    }
+
+    /* Custom Utilities for New Design */
+    .object-fit-cover {
+        object-fit: cover;
+    }
+
+    .shadow-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .shadow-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .hover-lift {
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-8px);
+        border-color: #2563eb !important;
+    }
+
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s ease;
+    }
+
+    .hover-lift:hover .icon-circle {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .tracking-wider {
+        letter-spacing: 0.1em;
+        font-size: 0.75rem;
+    }
+
+    /* Scoped Native Carousel Styles (Retained) */
+    .gallery-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .carousel-track {
+        display: flex;
+        gap: 0;
+        /* Seamless */
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0px;
+        scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+        display: none;
+    }
+
+    .carousel-slide {
+        flex: 0 0 100%;
+        scroll-snap-align: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .carousel-slide img {
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+        display: block;
+    }
+</style>
+{% endblock %}

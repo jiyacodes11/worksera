@@ -1,0 +1,661 @@
+{% extends 'common/base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block hero %}
+<style>
+    /* Override global body padding for Home Page only to remove gap */
+    body {
+        padding-top: 55px !important;
+    }
+</style>
+<!-- Hero Section with Video Only -->
+<div class="position-relative overflow-hidden text-center text-white" style="height: 95vh; min-height: 600px;">
+    <!-- Video Background -->
+    <video loop muted playsinline id="heroVideo" class="position-absolute top-0 start-0 w-100 h-100 placeholder-wave"
+        style="object-fit: cover; z-index: 1;">
+        <source src="{{ url_for('static', filename='videos/home_bg.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
+{% endblock %}
+
+{% block content %}
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const video = document.getElementById('heroVideo');
+        setTimeout(() => {
+            video.play().catch(error => {
+                console.log("Autoplay prevented or failed:", error);
+            });
+        }, 3000); // 3 second delay
+    });
+</script>
+
+<!-- SECTION: Our Core Capabilities (Bento Grid Layout) -->
+<div class="container mb-5 py-5">
+    <div class="text-center mb-5">
+        <h6 class="text-uppercase fw-bold text-primary mb-2" style="letter-spacing: 1px;">Global Expertise</h6>
+        <h2 class="fw-bold text-gradient-royal mb-3" style="font-size: 3.5rem;">Our Core Capabilities</h2>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <!-- Left Column: Tall Card & Partners -->
+        <div class="col-lg-4 d-flex flex-column gap-3 h-100">
+            <!-- 1. AI & Automation (Moved to Left Stacked) -->
+            <div class="card border-0 shadow-sm bento-card card-gradient-green p-4 d-flex flex-column justify-content-between"
+                data-bs-toggle="modal" data-bs-target="#aiModal" style="border-radius: 24px; background: #f0fdf4;">
+                <div>
+                    <div class="icon-box bg-success-gradient mb-3 text-white rounded-3 d-flex align-items-center justify-content-center shadow-sm"
+                        style="width: 60px; height: 60px;">
+                        <i class="fas fa-robot fa-lg"></i>
+                    </div>
+                    <h3 class="fw-bold mb-3">AI & Automation</h3>
+                    <p class="text-muted small">Harnessing the power of predictive analytics and LLMs to automate
+                        complex workflows.</p>
+                </div>
+
+            </div>
+
+            <!-- 2. Global Partner Network (Moved Here) -->
+            <div class="card border-0 shadow-sm bento-card border-top-teal p-4 flex-grow-1" data-bs-toggle="modal"
+                data-bs-target="#partnersModal" style="border-radius: 24px; background: #ecfeff; min-height: 225px;">
+                <div class="d-flex flex-column justify-content-center h-100">
+                    <div>
+                        <div class="icon-box bg-teal-gradient mb-3 text-white rounded-3 d-flex align-items-center justify-content-center shadow-sm mb-3"
+                            style="width: 50px; height: 50px;">
+                            <i class="fas fa-handshake fa-lg"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3 h4">Global Partner Network</h3>
+                        <p class="text-muted small mb-3">Empowering 200+ Fortune 500 companies.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Split Grid -->
+        <div class="col-lg-8">
+            <div class="row g-4">
+                <!-- Top Wide Card: Digital Transformation (Moved to Right Wide) -->
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm bento-card card-gradient-blue p-4" data-bs-toggle="modal"
+                        data-bs-target="#digitalTransformModal" style="border-radius: 24px; background: #eff6ff;">
+                        <div class="d-flex flex-column flex-md-row align-items-start justify-content-between">
+                            <div class="col-md-8">
+                                <div class="icon-box bg-primary-gradient mb-3 text-white rounded-3 d-flex align-items-center justify-content-center shadow-sm"
+                                    style="width: 50px; height: 50px;">
+                                    <i class="fas fa-code fa-lg"></i>
+                                </div>
+                                <h3 class="fw-bold mb-3">Digital Transformation</h3>
+                                <p class="text-muted mb-md-0">End-to-end modernization that bridges the gap between
+                                    legacy systems and future-proof digital architectures.</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Cloud & Innovation -->
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm bento-card card-gradient-purple p-4 d-flex flex-column justify-content-between"
+                        data-bs-toggle="modal" data-bs-target="#cloudModal"
+                        style="border-radius: 24px; background: #f5f3ff;">
+                        <div>
+                            <div class="icon-box bg-purple-gradient mb-4 text-white rounded-3 d-flex align-items-center justify-content-center shadow-sm"
+                                style="width: 50px; height: 50px;">
+                                <i class="fas fa-cloud fa-lg"></i>
+                            </div>
+                            <h4 class="fw-bold mb-2">Cloud Infrastructure</h4>
+                            <p class="text-muted small mb-4">Secure, multi-cloud strategies built for resilience and
+                                global
+                                performance.</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm bento-card card-gradient-indigo p-4 d-flex flex-column justify-content-between"
+                        data-bs-toggle="modal" data-bs-target="#missionModal"
+                        style="border-radius: 24px; background: #eef2ff;">
+                        <div>
+                            <div class="icon-box bg-indigo-gradient mb-4 text-white rounded-3 d-flex align-items-center justify-content-center shadow-sm"
+                                style="width: 50px; height: 50px;">
+                                <i class="fas fa-rocket fa-lg"></i>
+                            </div>
+                            <h4 class="fw-bold mb-2">Driven by Innovation</h4>
+                            <p class="text-muted small mb-4">Research-led approach to solving the next generation of
+                                tech
+                                challenges.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Banner: Global Partner Network -->
+
+</div>
+
+<style>
+    /* Custom Gradients & Utilities for Bento Grid */
+    .bg-primary-gradient {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+    }
+
+    .bg-success-gradient {
+        background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .bg-purple-gradient {
+        background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    }
+
+    .bg-pink-gradient {
+        background: linear-gradient(135deg, #d946ef, #c026d3);
+    }
+
+    .bg-teal-gradient {
+        background: linear-gradient(135deg, #22d3ee, #06b6d4);
+    }
+
+    .bg-indigo-gradient {
+        background: linear-gradient(135deg, #4338ca, #312e81);
+    }
+
+    .card-gradient-blue {
+        border-top: 4px solid #3b82f6 !important;
+    }
+
+    .card-gradient-green {
+        border-top: 4px solid #10b981 !important;
+    }
+
+    .card-gradient-purple {
+        border-top: 4px solid #8b5cf6 !important;
+    }
+
+    .card-gradient-pink {
+        border-top: 4px solid #d946ef !important;
+    }
+
+    .border-top-green {
+        border-top: 4px solid #10b981 !important;
+    }
+
+    .border-top-teal {
+        border-top: 4px solid #06b6d4 !important;
+    }
+
+    .card-gradient-indigo {
+        border-top: 4px solid #4338ca !important;
+    }
+
+    .bento-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+    }
+
+    .bento-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .icon-link-hover i {
+        transition: transform 0.2s;
+    }
+
+    .icon-link-hover:hover i {
+        transform: translateX(4px);
+    }
+
+    .custom-btn-hover {
+        transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .bento-card:hover .custom-btn-hover {
+        transform: translateX(5px);
+        background-color: #fff !important;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .text-gradient-royal {
+        background: linear-gradient(135deg, #1e3a8a, #4f46e5);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+    }
+</style>
+
+<!-- SECTION 3: Latest Insights (Carousel - Refined Style) -->
+<div class="container mb-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-gradient-royal" style="font-size: 3.5rem;">Latest Insights</h2>
+        <p class="text-muted mb-4">Trends, reports, and company updates.</p>
+
+        <!-- Centered Navigation -->
+        <div class="d-inline-flex gap-2">
+            <button class="btn btn-outline-secondary rounded-circle" onclick="scrollNews(-1)"><i
+                    class="fas fa-arrow-left"></i></button>
+            <button class="btn btn-outline-primary rounded-circle" onclick="scrollNews(1)"><i
+                    class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Scroll Container -->
+    <div class="news-container ps-1 pe-1" id="newsTrack">
+        <!-- Card 1: AI (Tech - Blue) -->
+        <div class="news-card shadow-sm border border-2 border-primary">
+            <div class="news-thumb d-flex align-items-center justify-content-center bg-primary-subtle text-primary">
+                <i class="fas fa-brain fa-3x"></i>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <small class="text-uppercase text-primary fw-bold" style="font-size: 0.75rem;">Technology</small>
+                <h5 class="fw-bold mt-2 mb-3">WorksEra & AI: Future of Work</h5>
+                <p class="text-muted small mb-0">Generative AI is a teammate, not just a tool. Our research shows
+                    ethical AI adoption increases productivity by 40% while ensuring data privacy.</p>
+            </div>
+        </div>
+
+        <!-- Card 2: Sustainability (Green) -->
+        <div class="news-card shadow-sm border border-2 border-success">
+            <div class="news-thumb d-flex align-items-center justify-content-center bg-success-subtle text-success">
+                <i class="fas fa-leaf fa-3x"></i>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <small class="text-uppercase text-success fw-bold" style="font-size: 0.75rem;">Sustainability</small>
+                <h5 class="fw-bold mt-2 mb-3">Sustainability Report 2025</h5>
+                <p class="text-muted small mb-0">We have achieved 100% renewable energy usage across all data centers,
+                    setting a new standard for eco-friendly cloud infrastructure.</p>
+            </div>
+        </div>
+
+        <!-- Card 3: Client Success (Info - Cyan) -->
+        <div class="news-card shadow-sm border border-2 border-info">
+            <div class="news-thumb d-flex align-items-center justify-content-center bg-info-subtle text-info">
+                <i class="fas fa-chart-line fa-3x"></i>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <small class="text-uppercase text-info fw-bold" style="font-size: 0.75rem;">Case Study</small>
+                <h5 class="fw-bold mt-2 mb-3">Success: GlobalBank</h5>
+                <p class="text-muted small mb-0">Modernizing legacy mainframes to a hybrid cloud architecture reduced
+                    downtime by 99.9% and cut operational costs by half.</p>
+            </div>
+        </div>
+
+        <!-- Card 4: Awards (Warning - Yellow) -->
+        <div class="news-card shadow-sm border border-2 border-warning">
+            <div class="news-thumb d-flex align-items-center justify-content-center bg-warning-subtle text-warning">
+                <i class="fas fa-trophy fa-3x"></i>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <small class="text-uppercase text-warning fw-bold" style="font-size: 0.75rem;">Awards</small>
+                <h5 class="fw-bold mt-2 mb-3">Best Tech Workplace 2025</h5>
+                <p class="text-muted small mb-0">Recognized for our inclusive culture, flexible remote policies, and
+                    commitment to continuous learning for all employees.</p>
+            </div>
+        </div>
+
+        <!-- Card 5: Cloud Product (Danger - Red) -->
+        <div class="news-card shadow-sm border border-2 border-danger">
+            <div class="news-thumb d-flex align-items-center justify-content-center bg-danger-subtle text-danger">
+                <i class="fas fa-server fa-3x"></i>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <small class="text-uppercase text-danger fw-bold" style="font-size: 0.75rem;">Product</small>
+                <h5 class="fw-bold mt-2 mb-3">WorksEra Cloud 2.0</h5>
+                <p class="text-muted small mb-0">Introducing serverless edge computing. Deploy code instantly closer to
+                    your users for sub-millisecond latency worldwide.</p>
+            </div>
+        </div>
+
+        <!-- Card 6: Charity (Secondary - Gray/Purple tint) -->
+        <div class="news-card shadow-sm border border-2 border-secondary">
+            <div class="news-thumb d-flex align-items-center justify-content-center bg-secondary-subtle text-secondary">
+                <i class="fas fa-hands-helping fa-3x"></i>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <small class="text-uppercase text-secondary fw-bold" style="font-size: 0.75rem;">Community</small>
+                <h5 class="fw-bold mt-2 mb-3">Tech for Good</h5>
+                <p class="text-muted small mb-0">Our new initiative grants $50M in software credits to non-profits
+                    solving global education and water scarcity challenges.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODALS (All Standardized to modal-lg) -->
+
+<!-- 1. Digital Modal -->
+<div class="modal fade" id="digitalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-0 bg-light">
+                <h5 class="modal-title fw-bold text-primary"><i class="fas fa-laptop-code me-2"></i> Digital
+                    Transformation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center p-5">
+                <p class="display-6 mb-4 text-muted"><i class="fas fa-quote-left fa-sm opacity-25 me-3"></i>Reimagining
+                    business.<i class="fas fa-quote-right fa-sm opacity-25 ms-3"></i></p>
+                <p class="lead text-secondary">We help enterprises modernize their legacy systems, adopt agile
+                    workflows, and create seamless digital experiences that drive growth and efficiency.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. AI Modal -->
+<div class="modal fade" id="aiModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-0" style="background: linear-gradient(135deg, #10b981, #059669);">
+                <h5 class="modal-title fw-bold text-white"><i class="fas fa-robot me-2"></i> AI & Automation</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center p-5">
+                <p class="display-6 mb-4 text-muted"><i class="fas fa-quote-left fa-sm opacity-25 me-3"></i>Data-driven
+                    precision.<i class="fas fa-quote-right fa-sm opacity-25 ms-3"></i></p>
+                <p class="lead text-secondary">Leverage the power of Artificial Intelligence to automate routine tasks,
+                    gain predictive insights, and make data-driven decisions with precision.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- 2.5 Digital Transformation Modal -->
+<div class="modal fade" id="digitalTransformModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-0" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                <h5 class="modal-title fw-bold text-white"><i class="fas fa-code me-2"></i> Digital Transformation</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center p-5">
+                <p class="display-6 mb-4 text-muted"><i class="fas fa-quote-left fa-sm opacity-25 me-3"></i>Future-proof
+                    architecture.<i class="fas fa-quote-right fa-sm opacity-25 ms-3"></i></p>
+                <p class="lead text-secondary">End-to-end modernization that bridges the gap between legacy systems and
+                    future-proof digital architectures. Transform your business with cutting-edge technology solutions.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 3. Cloud Modal -->
+
+<div class="modal fade" id="cloudModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-0" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                <h5 class="modal-title fw-bold text-white"><i class="fas fa-cloud me-2"></i> Cloud Infrastructure</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center p-5">
+                <p class="display-6 mb-4 text-muted"><i class="fas fa-quote-left fa-sm opacity-25 me-3"></i>Secure
+                    foundations.<i class="fas fa-quote-right fa-sm opacity-25 ms-3"></i></p>
+                <p class="lead text-secondary">Build your future on a robust cloud architecture. We provide secure cloud
+                    migration, management, and optimization services for 99.99% uptime.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 4. Mission Modal -->
+<div class="modal fade" id="missionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-0" style="background: linear-gradient(135deg, #4338ca, #312e81);">
+                <h5 class="modal-title fw-bold text-white"><i class="fas fa-rocket me-2"></i> Our Mission & Values
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-5">
+                <h3 class="fw-bold text-primary mb-3">Our Mission</h3>
+                <p class="lead mb-5">To empower every organization to achieve more through technology.</p>
+
+                <h4 class="fw-bold mb-4">Core Values</h4>
+                <div class="row g-4">
+                    <div class="col-md-4 text-center">
+                        <div class="p-4 bg-light rounded-3 h-100">
+                            <h4 class="text-royal fw-bold mb-3">Integrity</h4>
+                            <p class="small text-muted">Building trust through transparent partnership.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="p-4 bg-light rounded-3 h-100">
+                            <h4 class="text-info fw-bold mb-3">Innovation</h4>
+                            <p class="small text-muted">Exploring new frontiers in technology constantly.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="p-4 bg-light rounded-3 h-100">
+                            <h4 class="text-success fw-bold mb-3">Impact</h4>
+                            <p class="small text-muted">Measuring success by our clients' growth.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 5. Partners Modal -->
+<div class="modal fade" id="partnersModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-0" style="background: linear-gradient(135deg, #22d3ee, #06b6d4);">
+                <h5 class="modal-title fw-bold text-white"><i class="fas fa-globe me-2"></i> Global Partners</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center p-5">
+                <p class="text-muted mb-5 lead">We are proud to power the operations of leading companies worldwide.</p>
+                <div class="row g-5 align-items-center justify-content-center">
+                    <div class="col-4">
+                        <h3 class="text-primary fw-bold" style="letter-spacing: -1px;"><i
+                                class="fas fa-layer-group me-2"></i>TechFlow</h3>
+                    </div>
+                    <div class="col-4">
+                        <h3 class="text-danger fw-bold" style="font-family: serif;"><i
+                                class="fas fa-university me-2"></i>GlobalBank</h3>
+                    </div>
+                    <div class="col-4">
+                        <h3 class="text-success fw-bold fst-italic"><i class="fas fa-heartbeat me-2"></i>FutureHealth
+                        </h3>
+                    </div>
+                    <div class="col-6">
+                        <h3 class="text-info fw-bold text-uppercase"><i class="fas fa-leaf me-2"></i>EcoLogistics</h3>
+                    </div>
+                    <div class="col-6">
+                        <h3 class="text-warning fw-bold" style="letter-spacing: 2px;"><i
+                                class="fas fa-shopping-bag me-2"></i>URBANRETAIL</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enterprise Enquiry Modal -->
+<div class="modal fade" id="enterpriseModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-0 bg-primary text-white">
+                <h5 class="modal-title fw-bold"><i class="fas fa-building me-2"></i>Enterprise Consultation Request</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <form action="{{ url_for('public.enterprise_enquiry') }}" method="POST">
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Company Name <span class="text-danger">*</span></label>
+                            <input type="text" name="company_name" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Contact Person <span class="text-danger">*</span></label>
+                            <input type="text" name="contact_person" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Business Email <span class="text-danger">*</span></label>
+                            <input type="email" name="business_email" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Phone Number <span class="text-danger">*</span></label>
+                            <input type="tel" name="phone_number" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Industry <span class="text-danger">*</span></label>
+                            <select name="industry" class="form-select" required>
+                                <option value="">Select Industry</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Finance">Finance & Banking</option>
+                                <option value="Manufacturing">Manufacturing</option>
+                                <option value="Retail">Retail & E-commerce</option>
+                                <option value="Education">Education</option>
+                                <option value="Government">Government</option>
+                                <option value="Real Estate">Real Estate</option>
+                                <option value="Transportation">Transportation & Logistics</option>
+                                <option value="Energy">Energy & Utilities</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Project Type <span class="text-danger">*</span></label>
+                            <select name="project_type" class="form-select" required>
+                                <option value="">Select Project Type</option>
+                                <option value="Web Application">Web Application</option>
+                                <option value="Mobile App">Mobile Application</option>
+                                <option value="ERP System">ERP System</option>
+                                <option value="HR Management">HR Management System</option>
+                                <option value="CRM">Customer Relationship Management</option>
+                                <option value="E-commerce">E-commerce Platform</option>
+                                <option value="Cloud Migration">Cloud Migration</option>
+                                <option value="AI/ML Solution">AI/ML Solution</option>
+                                <option value="Data Analytics">Data Analytics Platform</option>
+                                <option value="API Development">API Development</option>
+                                <option value="System Integration">System Integration</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Project Requirements <span
+                                    class="text-danger">*</span></label>
+                            <textarea name="requirement_description" class="form-control" rows="4"
+                                placeholder="Please describe your project requirements, timeline, budget range, and any specific technologies or features you need..."
+                                required></textarea>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <small class="text-muted">
+                            <i class="fas fa-shield-alt me-1"></i>
+                            Your information is secure and will only be used to contact you about your project
+                            requirements.
+                        </small>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 bg-light">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary fw-bold">
+                        <i class="fas fa-paper-plane me-2"></i>Submit Request
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+<style>
+    .interactive-card {
+        cursor: pointer;
+        transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease !important;
+    }
+
+    .interactive-card:hover {
+        transform: translateY(-8px) !important;
+        box-shadow: 0 20px 40px rgba(31, 79, 163, 0.15) !important;
+        /* Themed Shadow */
+    }
+
+    .text-royal {
+        color: #1F4FA3;
+    }
+
+    .tracking-wider {
+        letter-spacing: 0.1em;
+    }
+
+    /* News Carousel Styles */
+    .news-container {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        padding-bottom: 20px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        /* Hide scrollbar Firefox */
+    }
+
+    .news-container::-webkit-scrollbar {
+        display: none;
+        /* Hide scrollbar Chrome */
+    }
+
+    .news-card {
+        flex: 0 0 calc(33.333% - 14px);
+        /* Show exactly 3 cards (minus gap) */
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+
+        scroll-snap-align: start;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        /* Fix for border disappearing on hover/transform */
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        transform: translateZ(0);
+    }
+
+
+
+    .news-thumb {
+        height: 140px;
+        width: 100%;
+        /* Categorical bg colors handled inline classes */
+    }
+</style>
+
+<script>
+    function scrollNews(direction) {
+        const container = document.getElementById('newsTrack');
+        // Scroll exactly one card set (or one large chunk). 
+        // 3 cards make up 100%. We scroll 1/3 of the container width to move 1 card, 
+        // or full width to move a whole page. User asked for arrow keys to "navigate", 
+        // usually sliding one card at a time is smoother.
+        const scrollAmount = container.offsetWidth / 3;
+
+        if (direction === 1) {
+            container.scrollLeft += scrollAmount;
+        } else {
+            container.scrollLeft -= scrollAmount;
+        }
+    }
+</script>
+{% endblock %}

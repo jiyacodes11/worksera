@@ -1,0 +1,260 @@
+{% extends 'common/base.html' %}
+{% block title %}Contact Us - WorksEra{% endblock %}
+
+{% block content %}
+<!-- Reuse styles from home/careers (condensed here since we don't have a shared CSS file yet) -->
+<style>
+    .text-gradient-royal {
+        background: linear-gradient(135deg, #1e3a8a, #4f46e5);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .card-gradient-blue {
+        border-top: 4px solid #3b82f6 !important;
+    }
+
+    .card-gradient-indigo {
+        border-top: 4px solid #4338ca !important;
+    }
+
+    .card-gradient-teal {
+        border-top: 4px solid #06b6d4 !important;
+    }
+
+    .bg-blue-gradient {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+    }
+
+    .bg-indigo-gradient {
+        background: linear-gradient(135deg, #4338ca, #312e81);
+    }
+
+    .bg-teal-gradient {
+        background: linear-gradient(135deg, #22d3ee, #06b6d4);
+    }
+
+    .hover-lift {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .form-floating>.form-control:focus~label {
+        color: #4f46e5;
+    }
+
+    .form-control:focus {
+        border-color: #818cf8;
+        box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.25);
+    }
+</style>
+
+<!-- 1. Hero Section & Contact Form Split -->
+<div class="container py-5 my-4">
+    <div class="row align-items-center g-5">
+        <!-- Centered Text Content -->
+        <div class="col-lg-10 offset-lg-1 text-center">
+            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3 fw-bold">
+                <i class="fas fa-comments me-2"></i> GET IN TOUCH
+            </span>
+            <h1 class="display-3 fw-bold mb-4" style="line-height: 1.2;">
+                Let's Start a <span class="text-primary text-decoration-underline"
+                    style="text-decoration-thickness: 4px; text-underline-offset: 8px;">Conversation!</span>
+            </h1>
+            <p class="lead text-muted mb-5 mx-auto" style="max-width: 700px;">
+                Whether you have questions about features, pricing, or implementation, or simply want to start a
+                conversation, our team is here to help. We’re always ready to provide clarity, guidance, and thoughtful
+                answers—ensuring you have everything you need to make confident decisions with WorksEra.
+            </p>
+
+            <!-- Quick Benefit Points (Centered) -->
+            <div class="d-flex justify-content-center gap-4 flex-wrap">
+                <div class="d-flex align-items-center">
+                    <div class="icon-box bg-success-subtle text-success rounded-circle me-3 d-flex align-items-center justify-content-center"
+                        style="width: 40px; height: 40px;">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="text-start">
+                        <h6 class="fw-bold mb-0">24/7 Support</h6>
+                        <small class="text-muted">Always here for you</small>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="icon-box bg-info-subtle text-info rounded-circle me-3 d-flex align-items-center justify-content-center"
+                        style="width: 40px; height: 40px;">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="text-start">
+                        <h6 class="fw-bold mb-0">Fast Response</h6>
+                        <small class="text-muted">Within 2 hours</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. Contact Cards (Refined Grid) -->
+<div class="container mb-5 py-5">
+    <div class="row g-4">
+        <!-- Address -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4 card-gradient-blue hover-lift text-center"
+                style="border-radius: 20px;">
+                <div class="icon-box bg-blue-gradient text-white rounded-3 mx-auto mb-4 d-flex align-items-center justify-content-center shadow-sm"
+                    style="width: 50px; height: 50px;">
+                    <i class="fas fa-map-marker-alt fa-lg"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Visit Our HQ</h5>
+                <p class="text-muted small mb-0">Synfig Elgance , Near Golden Circle, <br>Sindhubhavan Marg , Ahmedabad,
+                    Gujarat</p>
+                <button class="btn btn-sm btn-outline-primary rounded-pill mt-3 px-3" data-bs-toggle="modal"
+                    data-bs-target="#mapModal">
+                    <i class="fas fa-map-marked-alt me-1"></i> View Map
+                </button>
+            </div>
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4 card-gradient-indigo hover-lift text-center"
+                style="border-radius: 20px;">
+                <div class="icon-box bg-indigo-gradient text-white rounded-3 mx-auto mb-4 d-flex align-items-center justify-content-center shadow-sm"
+                    style="width: 50px; height: 50px;">
+                    <i class="fas fa-envelope fa-lg"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Email Us</h5>
+                <p class="text-muted small mb-0">
+                    <a href="mailto:contact@worksera.com"
+                        class="text-decoration-none text-muted fw-bold">contact@worksera.com</a><br>
+                    <a href="mailto:support@worksera.com"
+                        class="text-decoration-none text-muted">support@worksera.com</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4 card-gradient-teal hover-lift text-center"
+                style="border-radius: 20px;">
+                <div class="icon-box bg-teal-gradient text-white rounded-3 mx-auto mb-4 d-flex align-items-center justify-content-center shadow-sm"
+                    style="width: 50px; height: 50px;">
+                    <i class="fas fa-phone-alt fa-lg"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Call Us</h5>
+                <p class="text-muted small mb-0">+91 79 1234 5678<br>Mon-Fri, 9am - 6pm</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Map Modal -->
+<div class="modal fade" id="mapModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="modal-header border-0 bg-light">
+                <h5 class="fw-bold mb-0"><i class="fas fa-map-marker-alt me-2 text-primary"></i> Our Location</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <iframe
+                    src="https://maps.google.com/maps?q=Golden+Circle,Sindhubhavan,Ahmedabad&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- 3. FAQ Section -->
+<div class="bg-light py-5 rounded-4 mx-3 mx-lg-5 mb-5 border">
+    <div class="container px-lg-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-gradient-royal mb-3">Common Questions</h2>
+            <p class="text-muted">Frequently asked questions about our services and platform.</p>
+        </div>
+
+        <div class="row g-4">
+            {% set faqs = [
+            ('What is Worksera?', 'Worksera is a smart tech company that provides innovative digital solutions to help
+            organizations improve productivity, collaboration, and operational efficiency.'),
+            ('What makes Worksera a smart tech company?', 'Worksera leverages modern technologies, automation, and
+            scalable systems to solve real-world business challenges efficiently.'),
+            ('What services does Worksera provide?', 'Worksera offers employee management systems, task automation
+            tools, workflow optimization solutions, and enterprise-grade software.'),
+            ('Who can use Worksera’s solutions?', 'Worksera’s solutions are designed for startups, growing businesses,
+            and large enterprises across various industries.'),
+            ('Is Worksera suitable for startups and large enterprises?', 'Yes, Worksera provides scalable solutions that
+            adapt seamlessly to the needs of both startups and large organizations.'),
+            ('How does Worksera ensure data security?', 'Worksera follows industry-standard security practices,
+            including secure authentication, access control, and data protection mechanisms.'),
+            ('Does Worksera offer cloud-based solutions?', 'Yes, Worksera provides cloud-based and cloud-ready solutions
+            that enable remote access and high availability.'),
+            ('How can businesses get started with Worksera?', 'Businesses can get started by contacting the Worksera
+            team and choosing solutions tailored to their requirements.'),
+            ('Does Worksera provide customer support?', 'Yes, Worksera offers reliable customer support to assist
+            clients during onboarding and throughout their usage.'),
+            ('Can Worksera integrate with existing systems?', 'Yes, Worksera solutions are designed to integrate
+            seamlessly with existing business tools and enterprise systems.')
+            ] %}
+
+            <!-- Left Column (First 5) -->
+            <div class="col-lg-6">
+                <div class="accordion accordion-flush" id="faqAccordionLeft">
+                    {% for question, answer in faqs[:5] %}
+                    <div class="accordion-item mb-3 border rounded-3 overflow-hidden bg-white">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold bg-white shadow-none py-3 px-4 text-dark"
+                                type="button" data-bs-toggle="collapse" data-bs-target="#faqLeft{{ loop.index }}"
+                                style="font-size: 1rem;">
+                                {{ question }}
+                            </button>
+                        </h2>
+                        <div id="faqLeft{{ loop.index }}" class="accordion-collapse collapse"
+                            data-bs-parent="#faqAccordionLeft">
+                            <div class="accordion-body text-muted bg-white px-4 pb-4 pt-0"
+                                style="font-size: 0.95rem; line-height: 1.6;">
+                                {{ answer }}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Right Column (Next 5) -->
+            <div class="col-lg-6">
+                <div class="accordion accordion-flush" id="faqAccordionRight">
+                    {% for question, answer in faqs[5:] %}
+                    <div class="accordion-item mb-3 border rounded-3 overflow-hidden bg-white">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold bg-white shadow-none py-3 px-4 text-dark"
+                                type="button" data-bs-toggle="collapse" data-bs-target="#faqRight{{ loop.index }}"
+                                style="font-size: 1rem;">
+                                {{ question }}
+                            </button>
+                        </h2>
+                        <div id="faqRight{{ loop.index }}" class="accordion-collapse collapse"
+                            data-bs-parent="#faqAccordionRight">
+                            <div class="accordion-body text-muted bg-white px-4 pb-4 pt-0"
+                                style="font-size: 0.95rem; line-height: 1.6;">
+                                {{ answer }}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

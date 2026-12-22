@@ -1,0 +1,597 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}Manage Employees - WorksEra{% endblock %}
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<style>
+    .nav-pills .nav-link {
+        background-color: white;
+        color: #64748b;
+        /* slate-500 */
+        border: 1px solid #e2e8f0;
+        transition: all 0.2s ease;
+    }
+
+    .nav-pills .nav-link:hover {
+        background-color: white;
+        color: #4338ca;
+        /* indigo-700 */
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        border-color: #c7d2fe;
+    }
+
+    .nav-pills .nav-link.active {
+        background-color: #e8e7ff;
+        /* indigo-700 */
+        color: rgb(59, 0, 252);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(67, 56, 202, 0.3);
+        border-color: #4338ca;
+    }
+</style>
+<div class="container">
+    <div class="page-header-container mb-4">
+        <a href="{{ url_for('admin.dashboard') }}"
+            class="btn btn-outline-primary btn-sm rounded-pill fw-bold back-btn-absolute">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+        </a>
+        <h1 class="page-heading">Employee Management</h1>
+    </div>
+
+    <!-- Tabs -->
+    <ul class="nav nav-pills mb-4 gap-2" id="pills-tab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active fw-bold px-4 shadow-sm" id="pills-applicants-tab" data-bs-toggle="pill"
+                data-bs-target="#pills-applicants" type="button" role="tab">New Applicants
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold px-4 shadow-sm" id="pills-employees-tab" data-bs-toggle="pill"
+                data-bs-target="#pills-employees" type="button" role="tab">Active Employees</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="pills-tabContent">
+        <!-- Applicants Tab (Now First & Active) -->
+        <div class="tab-pane fade show active" id="pills-applicants" role="tabpanel">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light text-center">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Applied For</th>
+                                    <th>Status</th>
+                                    <th>Resume</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-center">
+                                {% for app in applicants %}
+                                <tr>
+                                    <td class="fw-bold">{{ app.full_name }}<br><small class="text-muted">{{ app.email
+                                            }}</small></td>
+                                    <td>{{ app.applied_role or 'General' }}</td>
+                                    <td>{{ app.status }}</td>
+                                    <td>
+                                        {% if app.status == 'Applied' %}
+                                        <div class="d-flex gap-1 justify-content-center">
+                                            <button type="button" class="btn btn-outline-info btn-sm"
+                                                onclick="analyzeResume({{ app.id }}, '{{ app.full_name }}')"
+                                                title="Analyze Skills">
+                                                <i class="fas fa-magic me-1"></i> Analyze
+                                            </button>
+
+                                            <a href="{{ url_for('static', filename=app.resume_path) }}" target="_blank"
+                                                class="btn btn-outline-primary btn-sm" title="View PDF">
+                                                <i class="fas fa-file-pdf me-1"></i> View
+                                            </a>
+                                        </div>
+                                        {% else %}
+                                        <span class="text-muted small">-</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if app.status == 'Applied' %}
+                                        <div class="d-flex gap-1 justify-content-center">
+                                            <button type="button" class="btn btn-outline-success btn-sm"
+                                                data-bs-toggle="modal" data-bs-target="#recruitModal"
+                                                data-app-id="{{ app.id }}" data-app-name="{{ app.full_name }}"
+                                                data-applied-role="{{ app.applied_role or '' }}"
+                                                data-applied-role-id="{{ app.applied_for_role_id or '' }}"
+                                                data-applied-department="{{ app.applied_department or '' }}">
+                                                <i class="fas fa-check"></i> Recruit
+                                            </button>
+
+                                            <a href="{{ url_for('admin.reject_applicant', app_id=app.id) }}"
+                                                class="btn btn-outline-danger btn-sm"
+                                                onclick="return confirm('Are you sure you want to reject this applicant?');">
+                                                <i class="fas fa-times"></i> Reject
+                                            </a>
+                                        </div>
+                                        {% else %}
+                                        <span class="text-muted small">Processed</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-4">No new applicants.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Employees Tab (Secondary) -->
+        <div class="tab-pane fade" id="pills-employees" role="tabpanel">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Designation</th>
+                                    <th>Joined</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for emp in employees %}
+                                {% if emp.is_active %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                                                style="width: 40px; height: 40px;">
+                                                {{ emp.full_name[0] }}
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">{{ emp.full_name }}</div>
+                                                <div class="small text-muted">{{ emp.email }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>{{ emp.department }}</td>
+                                    <td>{{ emp.designation }}</td>
+                                    <td>{{ emp.joining_date }}</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-outline-primary btn-sm me-1" data-bs-toggle="modal"
+                                            data-bs-target="#editEmployeeModal" data-emp-id="{{ emp.id }}"
+                                            data-emp-name="{{ emp.full_name }}" data-emp-email="{{ emp.email }}">
+                                            <i class="fas fa-edit me-1"></i> Edit
+                                        </button>
+                                        <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal"
+                                            data-bs-target="#removeModal{{ emp.id }}">
+                                            <i class="fas fa-user-minus me-1"></i> Offboard
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endif %}
+                                {% else %}
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-4">No active employees found.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Employee Modal -->
+<div class="modal fade" id="editEmployeeModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Employee Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="editEmployeeForm" method="POST">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="full_name" id="edit_full_name" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email" id="edit_email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">New Password (Optional)</label>
+                        <input type="password" name="password" class="form-control"
+                            placeholder="Leave blank to keep current password">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modals Loop (Outside Table) -->
+{% for emp in employees %}
+{% if emp.is_active %}
+<div class="modal fade" id="removeModal{{ emp.id }}" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-danger">Offboard Employee</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ url_for('admin.remove_employee', emp_id=emp.id) }}" method="POST">
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Are you sure you want to remove <strong>{{ emp.full_name }}</strong>?
+                        This action will deactivate their account access immediately.
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Reason for Removal</label>
+                        <select name="reason" class="form-select" required>
+                            <option value="Resignation">Resignation (Voluntary)</option>
+                            <option value="Termination">Termination (Involuntary)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger">Confirm Removal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endfor %}
+
+
+<!-- Recruitment Modal -->
+<div class="modal fade" id="recruitModal" tabindex="-1" aria-labelledby="recruitModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="recruitForm" action="" method="POST">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="recruitModalLabel">Recruit Applicant</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <strong>Applicant:</strong> <span id="applicantName"></span><br>
+                        <strong>Applied For:</strong> <span id="appliedRole">General Application</span>
+                    </div>
+                    <div class="mb-3">
+                        <label for="designation" class="form-label">Designation</label>
+                        <input type="text" class="form-control" id="designation" name="designation" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="department" class="form-label">Department</label>
+                        <select class="form-select" id="department" name="department" required>
+                            <option value="">Select Department</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Human Resources">Human Resources</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Sales">Sales</option>
+                            <option value="Operations">Operations</option>
+                            <option value="Customer Service">Customer Service</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="job_role_id" class="form-label">Job Role (Optional)</label>
+                        <select class="form-select" id="job_role_id" name="job_role_id">
+                            <option value="">Select Job Role</option>
+                            {% for role in job_roles %}
+                            <option value="{{ role.id }}" data-department="{{ role.department }}"
+                                data-title="{{ role.title }}">
+                                {{ role.title }} - {{ role.department }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <small class="form-text text-muted">Auto-assigns onboarding tasks.</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="salary" class="form-label">Annual Salary (Per Annum)</label>
+                        <input type="number" class="form-control" id="salary" name="salary" required placeholder="e.g., 600000">
+                        <small class="form-text text-muted">Enter the yearly salary amount. Monthly salary will be calculated automatically.</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Recruitment Type</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="recruit_type" id="recruitDirect"
+                                value="direct" checked>
+                            <label class="form-check-label" for="recruitDirect">Direct Recruit</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="recruit_type" id="recruitProbation"
+                                value="probation">
+                            <label class="form-check-label" for="recruitProbation">On Probation</label>
+                        </div>
+                    </div>
+                    <div class="mb-3 d-none" id="probationDurationField">
+                        <label for="probation_months" class="form-label">Probation Duration (Months)</label>
+                        <input type="number" class="form-control" id="probation_months" name="probation_months"
+                            value="6" min="1" max="12">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-success">Confirm Recruitment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Resume Analysis Modal -->
+<div class="modal fade" id="analyzeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title"><i class="fas fa-magic me-2"></i>Resume Analysis Result</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="analyzeLoading" class="text-center py-5">
+                    <div class="spinner-border text-info" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2 text-muted">Extracting text & matching keywords...</p>
+                </div>
+
+                <div id="analyzeContent" class="d-none">
+                    <!-- Score and Breakdown Section -->
+                    <div class="row mb-4">
+                        <div class="col-md-4 text-center">
+                            <h2 class="display-3 fw-bold" id="analyzeScore">0%</h2>
+                            <p class="lead text-muted">Overall Match</p>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="fw-semibold">Technical Skills (70% Weight)</span>
+                                    <span class="fw-bold" id="techScoreVal">0%</span>
+                                </div>
+                                <div class="progress" style="height: 12px;">
+                                    <div class="progress-bar bg-primary" id="techProgressBar" role="progressbar"
+                                        style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="fw-semibold">Soft Skills (30% Weight)</span>
+                                    <span class="fw-bold" id="softScoreVal">0%</span>
+                                </div>
+                                <div class="progress" style="height: 12px;">
+                                    <div class="progress-bar bg-info" id="softProgressBar" role="progressbar"
+                                        style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills Columns -->
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-header bg-light text-dark py-2">
+                                    <small class="fw-bold"><i class="fas fa-check-circle text-success me-1"></i>
+                                        Technical (Matched)</small>
+                                </div>
+                                <ul class="list-group list-group-flush" id="techMatchedList"
+                                    style="max-height: 300px; overflow-y: auto;">
+                                    <!-- Populated via JS -->
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-header bg-light text-dark py-2">
+                                    <small class="fw-bold"><i class="fas fa-times-circle text-danger me-1"></i>
+                                        Technical (Missing)</small>
+                                </div>
+                                <ul class="list-group list-group-flush" id="techMissingList"
+                                    style="max-height: 300px; overflow-y: auto;">
+                                    <!-- Populated via JS -->
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-header bg-light text-dark py-2">
+                                    <small class="fw-bold"><i class="fas fa-check-circle text-success me-1"></i> Soft
+                                        (Matched)</small>
+                                </div>
+                                <ul class="list-group list-group-flush" id="softMatchedList"
+                                    style="max-height: 300px; overflow-y: auto;">
+                                    <!-- Populated via JS -->
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-header bg-light text-dark py-2">
+                                    <small class="fw-bold"><i class="fas fa-times-circle text-danger me-1"></i> Soft
+                                        (Missing)</small>
+                                </div>
+                                <ul class="list-group list-group-flush" id="softMissingList"
+                                    style="max-height: 300px; overflow-y: auto;">
+                                    <!-- Populated via JS -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function analyzeResume(appId, appName) {
+        const modal = new bootstrap.Modal(document.getElementById('analyzeModal'));
+        modal.show();
+
+        // Reset UI
+        document.getElementById('analyzeLoading').classList.remove('d-none');
+        document.getElementById('analyzeContent').classList.add('d-none');
+        document.getElementById('techMatchedList').innerHTML = '';
+        document.getElementById('techMissingList').innerHTML = '';
+        document.getElementById('softMatchedList').innerHTML = '';
+        document.getElementById('softMissingList').innerHTML = '';
+
+        // Fetch Analysis
+        fetch(`/admin/analyze_resume/${appId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert(data.error);
+                    modal.hide();
+                    return;
+                }
+
+                // Update Score with color coding
+                const scoreElement = document.getElementById('analyzeScore');
+                scoreElement.textContent = `${data.score}%`;
+
+                // Apply color based on score range
+                scoreElement.classList.remove('text-success', 'text-warning', 'text-danger', 'text-info');
+                if (data.score >= 70) {
+                    scoreElement.classList.add('text-success'); // Green
+                } else if (data.score >= 35) {
+                    scoreElement.classList.add('text-warning'); // Orange/Yellow
+                } else {
+                    scoreElement.classList.add('text-danger'); // Red
+                }
+
+                // Update Progress Bars
+                document.getElementById('techScoreVal').textContent = `${data.tech_score}%`;
+                document.getElementById('techProgressBar').style.width = `${data.tech_score}%`;
+
+                document.getElementById('softScoreVal').textContent = `${data.soft_score}%`;
+                document.getElementById('softProgressBar').style.width = `${data.soft_score}%`;
+
+                // Populate Lists - Now using 4 separate lists
+                const techMatchedList = document.getElementById('techMatchedList');
+                const techMissingList = document.getElementById('techMissingList');
+                const softMatchedList = document.getElementById('softMatchedList');
+                const softMissingList = document.getElementById('softMissingList');
+
+                // Helper to add items
+                const addItem = (list, items) => {
+                    if (items.length === 0) {
+                        const li = document.createElement('li');
+                        li.className = 'list-group-item text-muted text-center';
+                        li.innerHTML = '<small>None</small>';
+                        list.appendChild(li);
+                        return;
+                    }
+                    items.forEach(item => {
+                        const li = document.createElement('li');
+                        li.className = 'list-group-item py-2';
+                        li.innerHTML = `<small class="text-capitalize">${item}</small>`;
+                        list.appendChild(li);
+                    });
+                };
+
+                addItem(techMatchedList, data.tech_found);
+                addItem(techMissingList, data.tech_missing);
+                addItem(softMatchedList, data.soft_found);
+                addItem(softMissingList, data.soft_missing);
+
+                // Show Content
+                document.getElementById('analyzeLoading').classList.add('d-none');
+                document.getElementById('analyzeContent').classList.remove('d-none');
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Failed to analyze resume. Please try again.");
+                modal.hide();
+            });
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+        // Edit Employee Modal Logic
+        const editModal = document.getElementById('editEmployeeModal');
+        editModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            const empId = button.getAttribute('data-emp-id');
+            const empName = button.getAttribute('data-emp-name');
+            const empEmail = button.getAttribute('data-emp-email');
+
+            const form = document.getElementById('editEmployeeForm');
+            form.action = `/admin/update_employee/${empId}`; // Set dynamic action
+
+            document.getElementById('edit_full_name').value = empName;
+            document.getElementById('edit_email').value = empEmail;
+        });
+
+        // Recruit Modal Logic
+        const modal = document.getElementById('recruitModal');
+        modal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            const appId = button.getAttribute('data-app-id');
+            const appName = button.getAttribute('data-app-name');
+            const appliedRole = button.getAttribute('data-applied-role');
+            const appliedRoleId = button.getAttribute('data-applied-role-id');
+            const appliedDepartment = button.getAttribute('data-applied-department');
+
+            const form = document.getElementById('recruitForm');
+            form.action = `/admin/recruit_applicant/${appId}`;
+
+            document.getElementById('recruitModalLabel').textContent = `Recruit ${appName}`;
+            document.getElementById('applicantName').textContent = appName;
+            document.getElementById('appliedRole').textContent = appliedRole || 'General Application';
+
+            if (appliedRole) {
+                document.getElementById('designation').value = appliedRole;
+                document.getElementById('department').value = appliedDepartment;
+                if (appliedRoleId) {
+                    document.getElementById('job_role_id').value = appliedRoleId;
+                }
+            }
+        });
+
+        const radioProbation = document.getElementById('recruitProbation');
+        const radioDirect = document.getElementById('recruitDirect');
+        const durationField = document.getElementById('probationDurationField');
+
+        function toggleDuration() {
+            if (radioProbation.checked) {
+                durationField.classList.remove('d-none');
+                document.getElementById('probation_months').setAttribute('required', 'required');
+            } else {
+                durationField.classList.add('d-none');
+                document.getElementById('probation_months').removeAttribute('required');
+            }
+        }
+
+        radioProbation.addEventListener('change', toggleDuration);
+        radioDirect.addEventListener('change', toggleDuration);
+    });
+</script>
+{% endblock %}

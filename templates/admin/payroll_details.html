@@ -1,0 +1,150 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}Payroll Details - WorksEra{% endblock %}
+
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<style>
+    .history-card {
+        border-radius: 15px;
+        transition: transform 0.2s;
+    }
+
+    .history-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<!-- Standard Page Header -->
+<div class="page-header-container" style="margin-bottom: 2rem !important;">
+    <a href="{{ url_for('admin.payroll_dashboard') }}"
+        class="btn btn-outline-primary btn-sm rounded-pill fw-bold back-btn-absolute">
+        <i class="fas fa-arrow-left me-2"></i>Back to Payroll
+    </a>
+    <h1 class="page-heading text-center">Payroll History</h1>
+</div>
+
+<!-- Employee Info Card -->
+<div class="card shadow-sm mb-4 border-0 rounded-4">
+    <div class="card-body p-4">
+        <div class="row align-items-center">
+            <div class="col-md-2 text-center border-end">
+                <div class="bg-primary bg-opacity-10 rounded-circle p-4 d-inline-block mb-2">
+                    <i class="fas fa-user fa-3x text-primary"></i>
+                </div>
+            </div>
+            <div class="col-md-10 ps-md-4">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <label class="text-muted small text-uppercase fw-bold">Employee Name</label>
+                        <h5 class="fw-bold mb-0 text-dark">{{ employee.full_name }}</h5>
+                        <small class="text-muted">{{ employee.user_id }}</small>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="text-muted small text-uppercase fw-bold">Role & Dept</label>
+                        <h5 class="fw-bold mb-0 text-dark">{{ employee.designation }}</h5>
+                        <small class="text-muted">{{ employee.department }}</small>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="text-muted small text-uppercase fw-bold">Annual Salary</label>
+                        <h4 class="fw-bold mb-0 text-primary">{{ employee.salary | format_currency }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payroll History -->
+<h5 class="fw-bold mb-3 px-2 border-start border-4 border-primary ps-3">Recent Payroll Records</h5>
+
+{% if payroll_history %}
+<div class="row g-4">
+    {% for record in payroll_history %}
+    <div class="col-md-6">
+        <div class="card history-card h-100 shadow-sm border-0">
+            <div class="card-header bg-gradient text-white border-0 py-3 rounded-top-4"
+                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0 fw-bold">
+                        <i class="fas fa-calendar-alt me-2"></i>
+                        {{ record.month_name }} {{ record.year }}
+                    </h6>
+                    <span class="badge bg-white text-primary rounded-pill px-3">
+                        {% if record.is_special_user %}Special{% else %}Regular{% endif %}
+                    </span>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Base Salary -->
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Base Salary:</span>
+                    <span class="fw-bold">{{ record.base_salary | format_currency }}</span>
+                </div>
+
+                <!-- Performance (if not special user) -->
+                {% if not record.is_special_user %}
+                <div class="bg-light rounded-3 p-3 mb-3">
+                    <div class="d-flex justify-content-between mb-2 border-bottom pb-2">
+                        <span class="text-muted small fw-bold text-uppercase">Performance</span>
+                        <span class="badge bg-info">{{ record.performance_score }} Score</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <small class="text-muted">Tasks Completed:</small>
+                        <small class="fw-bold text-dark">
+                            <span class="text-success">{{ record.high_tasks_completed }} High</span> •
+                            <span class="text-warning">{{ record.medium_tasks_completed }} Med</span> •
+                            <span class="text-secondary">{{ record.low_tasks_completed }} Low</span>
+                        </small>
+                    </div>
+                    <div class="d-flex justify-content-between mt-2">
+                        <span class="text-muted">Bonus Earned:</span>
+                        <span class="text-success fw-bold">+{{ record.bonus_amount | format_currency }}</span>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- PF Deduction -->
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="text-muted">PF Deduction (12%):</span>
+                    <span class="text-danger fw-bold">-{{ record.pf_deduction | format_currency }}</span>
+                </div>
+
+                <!-- Final Salary -->
+                <div class="border-top pt-3 mt-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-dark">Net Salary:</span>
+                        <span class="fw-bold text-primary fs-4">{{ record.final_salary | format_currency }}</span>
+                    </div>
+                </div>
+
+                <!-- Download Button -->
+                <div class="mt-4">
+                    <a href="{{ url_for('admin.download_salary_slip', payroll_id=record.id) }}"
+                        class="btn btn-outline-success w-100 rounded-pill fw-bold">
+                        <i class="fas fa-file-invoice-dollar me-2"></i>Download Slip ({{ record.month_name }} {{
+                        record.year }})
+                    </a>
+                </div>
+            </div>
+            <div class="card-footer bg-white border-top-0 text-muted small text-center pb-3">
+                Generated on {{ record.generated_at }}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body text-center py-5">
+        <div class="bg-light rounded-circle p-4 d-inline-block mb-3">
+            <i class="fas fa-history fa-3x text-muted"></i>
+        </div>
+        <h5 class="text-muted">No payroll history found</h5>
+        <p class="text-muted mb-0">Payroll records for this employee will appear here once generated.</p>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

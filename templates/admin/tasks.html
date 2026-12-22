@@ -1,0 +1,335 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}Manage Tasks{% endblock %}
+
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<div class="container">
+    <div class="page-header-container mb-4">
+        <a href="{{ url_for('admin.dashboard') }}"
+            class="btn btn-outline-primary btn-sm rounded-pill fw-bold back-btn-absolute">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+        </a>
+        <h1 class="page-heading">Task Management</h1>
+    </div>
+
+    <div class="d-flex justify-content-end align-items-center mb-3">
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#assignTaskModal">
+            <i class="fas fa-paper-plane me-2"></i> Assign New Task
+        </button>
+    </div>
+
+
+    <!-- Task List -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Task Title</th>
+                                    <th>Assigned To</th>
+                                    <th>Task Complexity</th>
+                                    <th>Deadline</th>
+                                    <th>Status</th>
+                                    <th>Progress</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for task in tasks %}
+                                <tr>
+                                    <td class="fw-medium">{{ task.title }}</td>
+                                    <td>{{ task.assigned_to_name }}</td>
+                                    <td>
+                                        {% if task.complexity == 'High' %}
+                                        <span class="badge bg-danger rounded-pill">High</span>
+                                        {% elif task.complexity == 'Medium' %}
+                                        <span class="badge bg-warning text-dark rounded-pill">Medium</span>
+                                        {% else %}
+                                        <span class="badge bg-info text-dark rounded-pill">Low</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ task.deadline }}</td>
+                                    <td>
+                                        {% if task.status == 'Completed' %}
+                                        <span class="text-success fw-bold"><i class="fas fa-check-circle"></i>
+                                            Done</span>
+                                        {% elif task.status == 'In-Progress' %}
+                                        <span class="text-primary fw-bold">In Progress</span>
+                                        {% else %}
+                                        <span class="text-muted">Pending</span>
+                                        {% endif %}
+                                    </td>
+                                    <td style="width: 150px;">
+                                        <div class="progress" style="height: 6px;">
+                                            {% if task.status == 'Completed' %}
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 100%">
+                                            </div>
+                                            {% elif task.status == 'In-Progress' %}
+                                            <div class="progress-bar bg-primary" role="progressbar" style="width: 50%">
+                                            </div>
+                                            {% else %}
+                                            <div class="progress-bar bg-secondary" role="progressbar" style="width: 5%">
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted">No tasks assigned.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Burnout Protector / Stats (Simple) -->
+    <div class="mt-4 row">
+        <div class="col-md-12">
+            <div class="alert alert-info d-flex align-items-center">
+                <i class="fas fa-shield-alt fa-2x me-3"></i>
+                <div>
+                    <h5 class="alert-heading fw-bold mb-0">Burnout Protector</h5>
+                    <p class="mb-0">Check employee task loads before assigning new tasks. (Logic to color code loads
+                        would
+                        be here)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assign Task Modal -->
+    <div class="modal fade" id="assignTaskModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Assign Task</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form action="{{ url_for('admin.tasks') }}" method="POST">
+                    <div class="modal-body">
+                        <!-- Department Filter (New) -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Select Department</label>
+                            <select id="deptSelect" class="form-select" required>
+                                <option value="">-- Choose Department --</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Human Resources">Human Resources</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Sales">Sales</option>
+                                <option value="Operations">Operations</option>
+                                <option value="Customer Service">Customer Service</option>
+                            </select>
+                        </div>
+
+                        <!-- Row: Employee & Template -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Assign To</label>
+                                <select name="assigned_to_id" id="empSelect" class="form-select" required disabled>
+                                    <option value="">Select Department First...</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Task Template (Optional)</label>
+                                <select id="templateSelect" class="form-select" disabled>
+                                    <option value="">Select Department First...</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Auto-Suggest (Full Width) -->
+                        <!-- Auto-Suggest (90% Width) -->
+                        <div class="mb-3 text-center">
+                            <button type="button" id="autoSuggestBtn" class="btn btn-success" style="width: 90%;">
+                                <i class="fas fa-robot me-1"></i> Auto-Suggest Best Employee
+                            </button>
+                            <div id="suggestionResult"
+                                class="mt-2 text-success fw-bold p-2 border border-success rounded d-none mx-auto"
+                                style="width: 90%;"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Task Title</label>
+                            <input type="text" name="title" id="taskTitle" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" id="taskDesc" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Complexity</label>
+                                <select name="complexity" id="taskComplexity" class="form-select" required>
+                                    <option value="High">High</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Deadline</label>
+                                <input type="date" name="deadline" id="task_deadline" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Assign Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set minimum date to today for task deadline
+        const today = new Date().toISOString().split('T')[0];
+        const taskDeadlineInput = document.getElementById('task_deadline');
+        if (taskDeadlineInput) {
+            taskDeadlineInput.setAttribute('min', today);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const deptSelect = document.getElementById('deptSelect');
+            const empSelect = document.getElementById('empSelect');
+            const templateSelect = document.getElementById('templateSelect');
+            const titleInput = document.getElementById('taskTitle');
+            const descInput = document.getElementById('taskDesc');
+            const complexitySelect = document.getElementById('taskComplexity');
+            const autoSuggestBtn = document.getElementById('autoSuggestBtn');
+            const suggestionResult = document.getElementById('suggestionResult');
+
+            // Store templates locally to auto-fill details
+            let currentTemplates = [];
+
+            deptSelect.addEventListener('change', function () {
+                const dept = this.value;
+
+                // Reset and Disable fields
+                empSelect.innerHTML = '<option value="">Select Employee...</option>';
+                templateSelect.innerHTML = '<option value="">Select Template (Optional)...</option>';
+                empSelect.disabled = true;
+                templateSelect.disabled = true;
+                // autoSuggestBtn remains enabled (solid color)
+                suggestionResult.textContent = ''; // Clear old suggestion
+                suggestionResult.classList.add('d-none'); // Hide box
+
+                if (dept) {
+                    // 1. Fetch Employees
+                    fetch(`/admin/api/employees/${dept}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.length > 0) {
+                                data.forEach(emp => {
+                                    const option = document.createElement('option');
+                                    option.value = emp.id;
+                                    option.textContent = `${emp.full_name} (${emp.designation})`;
+                                    empSelect.appendChild(option);
+                                });
+                                empSelect.disabled = false;
+                                // autoSuggestBtn is already enabled
+                            } else {
+                                const option = document.createElement('option');
+                                option.textContent = "No employees found";
+                                empSelect.appendChild(option);
+                            }
+                        });
+
+                    // 2. Fetch Templates
+                    fetch(`/admin/api/templates/${dept}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            currentTemplates = data; // Store for later
+                            if (data.length > 0) {
+                                data.forEach(tpl => {
+                                    const option = document.createElement('option');
+                                    option.value = tpl.id;
+                                    option.textContent = tpl.task_title;
+                                    templateSelect.appendChild(option);
+                                });
+                                templateSelect.disabled = false;
+                            } else {
+                                const option = document.createElement('option');
+                                option.textContent = "No templates found";
+                                templateSelect.appendChild(option);
+                            }
+                        });
+                }
+            });
+
+            // Auto-Suggest Logic 🤖
+            autoSuggestBtn.addEventListener('click', function () {
+                const dept = deptSelect.value;
+                const complexity = complexitySelect.value;
+
+                if (!dept) {
+                    suggestionResult.classList.remove('d-none');
+                    suggestionResult.innerHTML = '<span class="text-danger"><i class="fas fa-exclamation-circle"></i> Please select a department first.</span>';
+                    return;
+                }
+
+                suggestionResult.classList.remove('d-none');
+                suggestionResult.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing workloads...';
+
+                fetch(`/admin/api/suggest-employee/${dept}/${complexity}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.error) {
+                            suggestionResult.innerHTML = `<span class="text-danger"><i class="fas fa-times-circle"></i> ${data.error}</span>`;
+                        } else {
+                            // Select the employee in dropdown
+                            empSelect.value = data.id;
+
+                            // Show analysis
+                            suggestionResult.classList.remove('d-none');
+                            suggestionResult.innerHTML = `
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-check-circle me-1"></i>: 
+                                    <strong>${data.full_name}</strong>
+                                </div>
+                                <span class="badge bg-success">Score: ${data.score}/100</span>
+                            </div>
+                            <div class="small text-muted mt-1 border-top pt-1">
+                                ${data.analysis} (Load: ${data.load}/4 pts)
+                            </div>
+                        `;
+                        }
+                    })
+                    .catch(err => {
+                        suggestionResult.textContent = "Error fetching suggestion.";
+                        console.error(err);
+                    });
+            });
+
+            // Update Suggestion if Complexity changes
+            complexitySelect.addEventListener('change', function () {
+                suggestionResult.innerHTML = ''; // Clear valid suggestion as context changed
+            });
+
+            // Auto-fill form when Template is selected
+            templateSelect.addEventListener('change', function () {
+                const tplId = parseInt(this.value);
+                const template = currentTemplates.find(t => t.id === tplId);
+
+                if (template) {
+                    titleInput.value = template.task_title;
+                    descInput.value = template.task_description;
+                    // Map old priority (if still in DB templates) to complexity logic or default to new values
+                    // For now, assuming user will manually set complexity since DB changed.
+                    // Or map: High->High
+                    complexitySelect.value = template.priority || 'Low';
+                }
+            });
+        });
+    </script>
+</div>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}Probation Tracker - WorksEra{% endblock %}
+
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<div class="container">
+    <div class="page-header-container mb-4">
+        <a href="{{ url_for('admin.dashboard') }}"
+            class="btn btn-outline-primary btn-sm rounded-pill fw-bold back-btn-absolute">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+        </a>
+        <h1 class="page-heading">Probation Tracker</h1>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Employee</th>
+                            <th>Department</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Performance</th>
+                            <th>Days Remaining</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in probations %}
+                        <tr>
+                            <td class="fw-bold">{{ p.full_name }}<br><small class="text-muted">{{ p.designation
+                                    }}</small>
+                            </td>
+                            <td>{{ p.department }}</td>
+                            <td>{{ p.start_date }}</td>
+                            <td>{{ p.end_date }}</td>
+                            <td>
+                                <small>
+                                    <strong>Rate:</strong> {{ p.performance.rate }}%<br>
+                                    <span class="text-success">{{ p.performance.completed }}</span> / {{
+                                    p.performance.total
+                                    }} Tasks
+                                </small>
+                            </td>
+                            <td>
+                                {% if p.days_remaining is not none %}
+                                {% if p.days_remaining < 0 %} <span class="text-danger fw-bold">Overdue ({{
+                                    p.days_remaining|abs }} days)</span>
+                                    {% elif p.days_remaining < 7 %} <span class="text-warning fw-bold">{{
+                                        p.days_remaining }} Days Left</span>
+                                        {% else %}
+                                        <span class="text-success fw-bold">{{ p.days_remaining }} Days Left</span>
+                                        {% endif %}
+                                        {% else %}
+                                        <span class="text-muted">--</span>
+                                        {% endif %}
+                            </td>
+                            <td>
+                                <span
+                                    class="badge {% if p.status == 'Confirmed' %}bg-success{% elif p.status == 'Terminated' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+                                    {{ p.status }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if p.status not in ['Confirmed', 'Terminated', 'Closed'] %}
+                                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#actionModal{{ p.id }}">
+                                    Manage
+                                </button>
+                                {% else %}
+                                <span class="text-muted small">Closed</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">No probation records found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modals Loop -->
+{% for p in probations %}
+{% if p.status not in ['Confirmed', 'Terminated', 'Closed'] %}
+<div class="modal fade" id="actionModal{{ p.id }}" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Update Probation: {{ p.full_name }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ url_for('admin.update_probation', p_id=p.id) }}" method="POST">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Action</label>
+                        <select name="action" class="form-select" required>
+                            <option value="confirm">Confirm Employment</option>
+                            <option value="extend">Extend Probation</option>
+                            <option value="terminate">Terminate</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Remarks</label>
+                        <textarea name="remarks" class="form-control" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'common/base.html' %}
+
+{% block content %}
+<!-- Standard Container Layout -->
+<div class="container-fluid {% block dashboard_padding %}pt-3 pb-5{% endblock %}">
+    <div class="container">
+        <!-- Main Dashboard Content Injection -->
+        {% block dashboard_content %}{% endblock %}
+    </div>
+</div>
+
+<style>
+    /* No Sidebar Styles Needed */
+</style>
+
+{% block footer %}
+<!-- No Footer in Dashboard -->
+{% endblock %}
+{% endblock %}

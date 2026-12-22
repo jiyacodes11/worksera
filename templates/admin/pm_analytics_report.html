@@ -1,0 +1,198 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}PM Performance Report - {{ employee.full_name }}{% endblock %}
+
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex align-items-center">
+        <!-- Back Link Updated with Consistent Styling -->
+        <a href="{{ url_for('admin.pm_analytics_list') }}"
+            class="btn btn-white border shadow-sm rounded-circle d-flex align-items-center justify-content-center me-3"
+            style="width: 45px; height: 45px; transition: all 0.2s ease;">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <div>
+            <h2 class="fw-bold text-indigo mb-1">{{ employee.full_name }}</h2>
+            <p class="text-muted mb-0">{{ employee.designation }} &bull; {{ employee.department }}</p>
+        </div>
+    </div>
+    <div>
+        <a href="{{ url_for('admin.download_employee_analytics_pdf', emp_id=employee.id) }}"
+            class="btn btn-primary rounded-pill">
+            <i class="fas fa-download me-2"></i> Download PDF
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Task Status Distribution -->
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-4 px-4 pb-0">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h6 class="fw-bold mb-0">Task Status Breakdown</h6>
+                    <span class="badge bg-light text-dark">All Time</span>
+                </div>
+            </div>
+            <div class="card-body text-center" style="position: relative; height: 350px;">
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Work Complexity Distribution -->
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-4 px-4 pb-0">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h6 class="fw-bold mb-0">Work Complexity Model</h6>
+                    <!-- Updated Badge to Current Month -->
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Current Month</span>
+                </div>
+            </div>
+            <div class="card-body text-center" style="position: relative; height: 350px;">
+                <canvas id="complexityChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .text-indigo {
+        color: #312e81 !important;
+    }
+
+    /* Ensure btn-white class exists if not in bootstrap default */
+    .btn-white {
+        background-color: #fff;
+        color: #333;
+    }
+
+    .btn-white:hover {
+        background-color: #f8f9fa;
+        transform: translateY(-2px);
+    }
+</style>
+
+<!-- Chart.js Library (Latest Stable) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<!-- Chart.js Data Labels Plugin (Compatible with v4) -->
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        Chart.register(ChartDataLabels); // Register Plugin
+
+        // Check if Chart is loaded
+        if (typeof Chart === 'undefined') {
+            console.error('Chart.js not loaded');
+            return;
+        }
+
+        // Status Chart
+        const statusCtx = document.getElementById('statusChart').getContext('2d');
+        const statusData = {{ status_data | tojson
+    }};
+
+    new Chart(statusCtx, {
+        type: 'doughnut',
+        data: {
+            labels: statusData.labels,
+            datasets: [{
+                data: statusData.values,
+                backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#6366f1'],
+                borderWidth: 2,
+                borderColor: '#ffffff',
+                hoverOffset: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '65%',
+            layout: { padding: 20 },
+            animation: {
+                animateScale: true,
+                animateRotate: true,
+                duration: 2500, // Slower for visibility
+                easing: 'easeOutQuart',
+                delay: 1000 // 1s Delay
+            },
+            plugins: {
+                legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20, font: { family: "'Inter', sans-serif" } } },
+                datalabels: {
+                    color: '#ffffff',
+                    font: { weight: 'bold', size: 14 },
+                    formatter: (value, ctx) => {
+                        let sum = 0;
+                        let dataArr = ctx.chart.data.datasets[0].data;
+                        dataArr.map(data => { sum += data; });
+                        // Prevent DBZ
+                        if (sum === 0) return "";
+                        let percentage = (value * 100 / sum).toFixed(1) + "%";
+                        return value > 0 ? value : ''; // Show Count
+                    },
+                    anchor: 'center',
+                    align: 'center',
+                    offset: 0,
+                }
+            }
+        }
+    });
+
+    // Complexity Chart
+    const complexityCtx = document.getElementById('complexityChart').getContext('2d');
+    const complexityData = {{ complexity_data | tojson }};
+
+    new Chart(complexityCtx, {
+        type: 'bar',
+        data: {
+            labels: complexityData.labels,
+            datasets: [{
+                label: 'Tasks',
+                data: complexityData.values,
+                backgroundColor: ['#1e40af', '#3b82f6', '#93c5fd'],
+                borderRadius: 6,
+                barThickness: 50
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: {
+                duration: 2500, // Slower for visibility
+                easing: 'easeOutBounce', // Bouncy effect
+                delay: 1000 // 1s Delay
+            },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgba(30, 41, 59, 0.9)',
+                    padding: 10
+                },
+                datalabels: {
+                    color: '#1e40af',
+                    anchor: 'end',
+                    align: 'top',
+                    font: { weight: 'bold', size: 12 },
+                    formatter: (value) => value > 0 ? value : ''
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 20, // UPDATED: Limit set to 20
+                    grid: { borderDash: [4, 4], drawBorder: false, color: '#f3f4f6' },
+                    ticks: { stepSize: 5, font: { family: "'Inter', sans-serif" } }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { font: { family: "'Inter', sans-serif", weight: '600' } }
+                }
+            }
+        }
+    });
+    });
+</script>
+{% endblock %}

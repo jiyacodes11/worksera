@@ -1,0 +1,159 @@
+<nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container-fluid px-4 px-md-5">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('public.home') }}">
+                        <img src="{{ url_for('static', filename='images/navbar_logo.png') }}" alt="WorksEra">
+                        <span class="fs-4"
+                                style="font-family: 'Inter', sans-serif; color: #1F3656; letter-spacing: -0.5px; font-weight: 600;">WorksEra</span>
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-auto align-items-center gap-1">
+                                <!-- Public Links -->
+                                {% if not session.get('user_id') %}
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint == 'public.home' }}"
+                                                href="{{ url_for('public.home') }}">Home</a></li>
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint == 'public.about' }}"
+                                                href="{{ url_for('public.about') }}">About</a></li>
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint == 'public.enterprise' }}"
+                                                href="{{ url_for('public.enterprise') }}">Enterprise</a></li>
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint == 'public.careers' }}"
+                                                href="{{ url_for('public.careers') }}">Careers</a></li>
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint == 'public.contact' }}"
+                                                href="{{ url_for('public.contact') }}">Contact</a></li>
+                                {% endif %}
+
+                                <!-- Authenticated Links -->
+                                {% if session.get('user_id') %}
+                                <!-- Admin Links -->
+                                {% if session.get('role') == 'admin' %}
+                                {% set ar = session.get('admin_role', 'Super Admin') %}
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint == 'admin.dashboard' }}"
+                                                href="{{ url_for('admin.dashboard') }}">Dashboard</a></li>
+
+                                {% if ar in ['Super Admin', 'HR Manager'] %}
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint == 'admin.manage_employees' }}"
+                                                href="{{ url_for('admin.manage_employees') }}">Manage Employees</a></li>
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint == 'admin.leaves' }}"
+                                                href="{{ url_for('admin.leaves') }}">Leave Requests</a></li>
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint in ['admin.probation_tracker', 'admin.update_probation'] }}"
+                                                href="{{ url_for('admin.probation_tracker') }}">Probation Tracker</a>
+                                </li>
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint in ['admin.payroll_dashboard', 'admin.payroll_employee_details'] }}"
+                                                href="{{ url_for('admin.payroll_dashboard') }}">Payroll</a></li>
+                                {% endif %}
+
+                                {% if ar in ['Super Admin', 'Project Manager'] %}
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint in ['admin.projects', 'admin.project_detail', 'admin.pm_project_report'] }}"
+                                                href="{{ url_for('admin.projects') }}">Active Projects</a></li>
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint == 'admin.tasks' }}"
+                                                href="{{ url_for('admin.tasks') }}">Task Overview</a></li>
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint in ['admin.enquiries', 'admin.enquiry_detail'] }}"
+                                                href="{{ url_for('admin.enquiries') }}">Client Enquiries</a></li>
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint in ['admin.pm_analytics_list', 'admin.pm_analytics_report'] }}"
+                                                href="{{ url_for('admin.pm_analytics_list') }}">Team Analytics</a></li>
+                                {% endif %}
+                                {% endif %}
+
+                                <!-- Employee Links -->
+                                {% if session.get('role') == 'employee' %}
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint in ['employee.dashboard', 'employee.project_workspace'] }}"
+                                                href="{{ url_for('employee.dashboard') }}">Dashboard</a></li>
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint == 'employee.tasks' }}"
+                                                href="{{ url_for('employee.tasks') }}">My Tasks</a></li>
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint == 'employee.leave' }}"
+                                                href="{{ url_for('employee.leave') }}">My Leaves</a></li>
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint == 'employee.projects' }}"
+                                                href="{{ url_for('employee.projects') }}">Active Projects</a></li>
+                                <li class="nav-item"><a
+                                                class="nav-link {{ 'active' if request.endpoint == 'employee.chatbot' }}"
+                                                href="{{ url_for('employee.chatbot') }}">Chatbot</a></li>
+                                {% endif %}
+
+                                <li class="nav-item ms-lg-3">
+                                        <div class="d-flex align-items-center gap-2">
+
+                                                <a href="{{ url_for('auth.logout') }}"
+                                                        class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1"
+                                                        style="font-size: 0.85rem;">Logout</a>
+                                        </div>
+                                </li>
+                                {% else %}
+                                <li class="nav-item ms-lg-2">
+                                        <a href="{{ url_for('auth.login') }}"
+                                                class="btn btn-primary btn-sm rounded-pill px-4 shadow-sm">Login</a>
+                                </li>
+                                {% endif %}
+                        </ul>
+                </div>
+        </div>
+</nav>
+
+
+<style>
+        /* Navbar Styles */
+        .transition-all {
+                transition: all 0.3s ease;
+        }
+
+        .hover-scale:hover {
+                transform: scale(1.05);
+        }
+
+        .text-royal {
+                color: #1F4FA3 !important;
+        }
+
+        /* Nav Link Styling */
+        nav.fixed-top .nav-link {
+                color: #1F4FA3 !important;
+                position: relative;
+                padding-bottom: 2px;
+                transition: color 0.3s ease;
+        }
+
+
+
+        nav.fixed-top .nav-link:hover {
+                color: #0d6efd !important;
+        }
+
+
+
+        nav.fixed-top .nav-link.active {
+                color: #0d6efd !important;
+                background-color: rgba(86, 149, 244, 0.1) !important;
+                font-weight: 700;
+                border-radius: 50px;
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+        }
+
+        /* Login Button Hover */
+        .btn-login-hover:hover {
+                background-color: #163a7a !important;
+                /* Darker Blue */
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(31, 79, 163, 0.4) !important;
+        }
+</style>

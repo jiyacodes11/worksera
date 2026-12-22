@@ -1,0 +1,110 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}AI Assistant - WorksEra{% endblock %}
+
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<div class="container">
+    <!-- Header -->
+    <div class="page-header-container mb-4">
+        <a href="{{ url_for('employee.dashboard') }}"
+            class="btn btn-outline-primary btn-sm rounded-pill fw-bold back-btn-absolute">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+        </a>
+        <h1 class="page-heading">Support Assistant</h1>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden" style="height: 70vh; max-height: 800px;">
+                <!-- Chat Header -->
+                <div class="card-header bg-primary text-white p-4 border-0 d-flex align-items-center">
+                    <div class="bg-white bg-opacity-25 p-3 rounded-circle me-3">
+                        <i class="fas fa-robot fa-2x"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-1">WorksEra Assistant</h5>
+                        <p class="mb-0 small opacity-75"><i class="fas fa-circle text-success me-1"
+                                style="font-size: 8px;"></i> Online | Instant Replies</p>
+                    </div>
+                </div>
+
+                <!-- Chat Area -->
+                <div class="card-body bg-light p-4 d-flex flex-column" id="chat-box" style="overflow-y: auto;">
+                    <!-- Intro Message -->
+                    <div class="d-flex align-items-end mb-4">
+                        <div class="bg-white p-2 rounded-circle shadow-sm me-2 flex-shrink-0 text-primary d-flex align-items-center justify-content-center"
+                            style="width: 35px; height: 35px;">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="bg-white p-3 rounded-4 shadow-sm border"
+                            style="max-width: 80%; border-bottom-left-radius: 5px;">
+                            <p class="mb-0 text-dark">Hello! 👋 I'm here to help. Ask me about:</p>
+                            <div class="d-flex flex-wrap gap-2 mt-2">
+                                <span
+                                    class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill px-3 py-2 fw-normal">🌴
+                                    Leave Balance</span>
+                                <span
+                                    class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill px-3 py-2 fw-normal">📋
+                                    Company Policies</span>
+                                <span
+                                    class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill px-3 py-2 fw-normal">💰
+                                    Payroll Info</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if response %}
+                    <!-- User Query Placeholder (Since we don't persist query for now, showing generic 'You' bubble) -->
+                    <div class="d-flex align-items-end mb-4 justify-content-end">
+                        <div class="bg-primary text-white p-3 rounded-4 shadow-sm"
+                            style="max-width: 80%; border-bottom-right-radius: 5px;">
+                            <p class="mb-0">{{ query }}</p>
+                        </div>
+                        <div class="bg-primary p-2 rounded-circle shadow-sm ms-2 flex-shrink-0 text-white d-flex align-items-center justify-content-center"
+                            style="width: 35px; height: 35px;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+
+                    <!-- Bot Response -->
+                    <div class="d-flex align-items-end mb-4">
+                        <div class="bg-white p-2 rounded-circle shadow-sm me-2 flex-shrink-0 text-primary d-flex align-items-center justify-content-center"
+                            style="width: 35px; height: 35px;">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="bg-white p-3 rounded-4 shadow-sm border"
+                            style="max-width: 80%; border-bottom-left-radius: 5px;">
+                            <p class="mb-0 text-dark">{{ response }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Input Area -->
+                <div class="card-footer bg-white p-3 border-top">
+                    <form action="{{ url_for('employee.chatbot') }}" method="POST"
+                        class="d-flex align-items-center gap-2">
+                        <input type="text" name="query"
+                            class="form-control form-control-lg bg-light border-0 rounded-pill px-4"
+                            placeholder="Type your question here..." required autocomplete="off">
+                        <button type="submit"
+                            class="btn btn-primary d-flex align-items-center justify-content-center rounded-circle shadow-sm"
+                            style="width: 50px; height: 50px;">
+                            <i class="fas fa-paper-plane fa-lg"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Auto-scroll to bottom of chat
+    document.addEventListener("DOMContentLoaded", function () {
+        var chatBox = document.getElementById("chat-box");
+        chatBox.scrollTop = chatBox.scrollHeight;
+    });
+</script>
+{% endblock %}

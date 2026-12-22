@@ -1,0 +1,137 @@
+<footer class="bg-dark text-white py-5 mt-5">
+    <div class="container">
+        <div class="row gy-4">
+            <!-- Brand -->
+            <!-- Brand -->
+            <div class="col-md-4 text-center">
+                <div class="d-flex align-items-center justify-content-center mb-3">
+                    <img src="{{ url_for('static', filename='images/logo_symbol.png') }}" height="40"
+                        class="me-2 bg-white rounded p-1">
+                    <h5 class="fw-bold mb-0">WorksEra</h5>
+                </div>
+                <p class="small text-white-50 mb-0 mx-auto" style="max-width: 300px;">The future of work is structured,
+                    high-energy, and digitally native. Join us in building the next era of professional excellence.</p>
+            </div>
+
+            <!-- Quick Links -->
+            <!-- Quick Links -->
+            <div class="col-md-2 text-center">
+                <h6 class="text-uppercase mb-3 text-primary fw-bold small tracking-wider">Quick Links</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 align-items-center">
+                    <li><a href="{{ url_for('public.home') }}" class="footer-link">Home</a>
+                    </li>
+                    <li><a href="{{ url_for('public.about') }}" class="footer-link">About</a></li>
+                    <li><a href="{{ url_for('public.enterprise') }}" class="footer-link">Enterprise</a></li>
+                    <li><a href="{{ url_for('public.careers') }}" class="footer-link">Careers</a></li>
+                    <li><a href="{{ url_for('public.contact') }}" class="footer-link">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Legal/Extra (Optional, split links for balance) -->
+            <div class="col-md-2 text-center">
+                <h6 class="text-uppercase mb-3 text-primary fw-bold small tracking-wider">Resources</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 align-items-center">
+                    <li><a href="{{ url_for('public.privacy_policy') }}" class="footer-link">Privacy Policy</a></li>
+                    <li><a href="{{ url_for('public.terms_of_service') }}" class="footer-link">Terms of Service</a></li>
+                    <li><a href="{{ url_for('auth.login') }}" class="footer-link">Login</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Connect -->
+            <div class="col-md-4 text-start">
+                <h6 class="text-uppercase mb-3 text-primary fw-bold small tracking-wider">Stay Connected</h6>
+                <div class="d-flex gap-3">
+                    <!-- LinkedIn -->
+                    <a href="javascript:void(0)" onclick="openSocial('footer_linkedin.png')" class="social-icon-box">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <!-- Twitter -->
+                    <a href="javascript:void(0)" onclick="openSocial('footer_twitter.png')" class="social-icon-box">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <!-- Instagram -->
+                    <a href="javascript:void(0)" onclick="openSocial('footer_instagram.png')" class="social-icon-box">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-secondary my-5 opacity-25">
+
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="small mb-0 text-white-50">&copy; 2026 WorksEra Consulting Group. All rights reserved.</p>
+            </div>
+            <!-- Optional Bottom Links or Socials -->
+        </div>
+    </div>
+
+    <!-- Full Screen Image Modal -->
+    <div id="fullScreenModal" onclick="closeSocial()"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; justify-content: center; align-items: center; cursor: pointer;">
+        <img id="socialImage" src=""
+            style="max-width: 90%; max-height: 90vh; object-fit: contain; border-radius: 10px; box-shadow: 0 0 20px rgba(255,255,255,0.2);">
+        <div style="position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; font-weight: bold;">
+            &times;</div>
+    </div>
+
+    <style>
+        /* Footer Link Styling */
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-link:hover {
+            color: #ffffff;
+            transform: translateX(5px);
+        }
+
+        /* Social Icon Box Styling */
+        .social-icon-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.1);
+            /* Slight bg for visibility */
+            border-radius: 50%;
+            /* Start round */
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+        }
+
+        /* Hover Effect: Grow + Rounded Square Border + No Color Change */
+        .social-icon-box:hover {
+            transform: scale(1.15);
+            /* Grow */
+            border-radius: 8px;
+            /* Become Square */
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            /* Border appears */
+            color: white;
+            /* Just brighter white */
+            background: rgba(255, 255, 255, 0.15);
+        }
+    </style>
+
+    <script>
+        function openSocial(filename) {
+            const modal = document.getElementById('fullScreenModal');
+            const img = document.getElementById('socialImage');
+            img.src = "/static/images/" + filename;
+            modal.style.display = 'flex';
+        }
+
+        function closeSocial() {
+            document.getElementById('fullScreenModal').style.display = 'none';
+        }
+    </script>
+</footer>

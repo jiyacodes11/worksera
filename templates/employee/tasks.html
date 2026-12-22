@@ -1,0 +1,71 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}My Tasks - WorksEra{% endblock %}
+
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<div class="container">
+    <div class="page-header-container mb-4">
+        <a href="{{ url_for('employee.dashboard') }}"
+            class="btn btn-outline-primary btn-sm rounded-pill fw-bold back-btn-absolute">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+        </a>
+        <h1 class="page-heading">My Assigned Tasks</h1>
+    </div>
+
+    <div class="mb-3"></div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for task in tasks %}
+                        <tr>
+                            <td class="fw-medium">{{ task.title }}</td>
+                            <td>{{ task.description }}</td>
+                            <td>{{ task.deadline.replace('T', ' ') if 'T' in task.deadline else task.deadline }}</td>
+                            <td>
+                                <span
+                                    class="badge {% if task.status == 'Completed' %}bg-success{% elif task.status == 'In-Progress' %}bg-primary{% else %}bg-secondary{% endif %}">
+                                    {{ task.status }}
+                                </span>
+                            </td>
+                            <td>
+                                <form action="{{ url_for('employee.update_task', task_id=task.id) }}" method="POST"
+                                    class="d-flex gap-2">
+                                    <select name="status" class="form-select form-select-sm" style="width: 130px;">
+                                        <option value="Pending" {% if task.status=='Pending' %}selected{% endif %}>
+                                            Pending
+                                        </option>
+                                        <option value="In-Progress" {% if task.status=='In-Progress' %}selected{% endif
+                                            %}>
+                                            In-Progress</option>
+                                        <option value="Completed" {% if task.status=='Completed' %}selected{% endif %}>
+                                            Completed</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-outline-primary btn-sm">Update</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">You have no tasks assigned.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,332 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}Employee Dashboard - WorksEra{% endblock %}
+
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<style>
+    .card-hover {
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+        cursor: pointer;
+        backface-visibility: hidden;
+    }
+
+    .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    /* Force pointer to prevent cursor flickering */
+    .card-hover * {
+        cursor: pointer !important;
+    }
+
+    .hero-gradient {
+        background: linear-gradient(90deg, #0f172a 0%, #1e1b4b 100%);
+    }
+
+    .btn-custom {
+        padding: 0.6rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        width: 100%;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        /* Base border */
+    }
+
+    .btn-custom:hover {
+        background-color: white !important;
+        color: var(--btn-bg) !important;
+        border-color: var(--btn-bg);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Card Specific Styles */
+    .card-blue {
+        border: 1px solid #2563eb;
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.1);
+    }
+
+    .btn-blue {
+        --btn-bg: #1e40af;
+        background-color: var(--btn-bg);
+        color: white;
+    }
+
+    .card-purple {
+        border: 1px solid #7c3aed;
+        box-shadow: 0 4px 20px rgba(124, 58, 237, 0.1);
+    }
+
+    .btn-purple {
+        --btn-bg: #5b21b6;
+        background-color: var(--btn-bg);
+        color: white;
+    }
+
+    .card-teal {
+        border: 1px solid #0d9488;
+        box-shadow: 0 4px 20px rgba(13, 148, 136, 0.1);
+    }
+
+    .btn-teal {
+        --btn-bg: #0f766e;
+        background-color: var(--btn-bg);
+        color: white;
+    }
+
+    .card-indigo {
+        border: 1px solid #4f46e5;
+        box-shadow: 0 4px 20px rgba(79, 70, 229, 0.1);
+    }
+
+    .btn-indigo {
+        --btn-bg: #4f46e5;
+        background-color: var(--btn-bg);
+        color: white;
+    }
+
+    /* Dropdown overrides for Employee Projects */
+    .dropdown-menu .dropdown-item:hover {
+        background-color: #f1f5f9;
+        color: #0f766e;
+    }
+</style>
+
+<!-- Hero Section -->
+<!-- Hero Section -->
+<div class="card border-0 rounded-4 mb-5 shadow overflow-hidden"
+    style="background: linear-gradient(to right, #0f172a, #1e1b4b);">
+    <div class="card-body p-5 position-relative">
+        <!-- Accent Line -->
+        <div class="position-absolute top-0 bottom-0 start-0 bg-success" style="width: 6px;"></div>
+
+        <div class="d-flex align-items-center justify-content-between position-relative z-1">
+            <div>
+                <div class="d-flex align-items-center mb-2">
+                    <span
+                        class="badge bg-success bg-opacity-25 text-white border border-white border-opacity-25 rounded-pill px-3 py-1 me-2"
+                        style="background-color: rgba(16, 185, 129, 0.2);">
+                        <i class="fas fa-id-badge me-2"></i> Employee
+                    </span>
+                    <div class="text-white-50 small ms-2">
+                        <i class="fas fa-clock me-1"></i> <span id="hero-clock"></span>
+                    </div>
+                </div>
+                <h1 class="display-5 fw-bold text-white mb-2">Welcome, {{ session.get('name') }}!</h1>
+                <p class="text-white text-opacity-75 mb-0 h5 fw-light">
+                    Your workspace for growth, tracking, and success.
+                </p>
+            </div>
+        </div>
+
+        <!-- Background Decor -->
+        <div class="position-absolute top-0 end-0 h-100 w-50 d-none d-md-block"
+            style="background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.15), transparent 70%); pointer-events: none;">
+        </div>
+    </div>
+</div>
+
+<!-- Cards Grid -->
+<div class="row g-4 mb-5">
+    <!-- Card 1: My Tasks (Blue) -->
+    <div class="col-md-3">
+        <div class="card h-100 rounded-5 card-blue p-3 bg-white">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary">
+                    <i class="fas fa-tasks fa-lg"></i>
+                </div>
+            </div>
+            <h5 class="fw-bold text-dark mt-2">My Tasks</h5>
+            <p class="text-muted small mb-4">Update your daily work status.</p>
+            <a href="{{ url_for('employee.tasks') }}" class="btn btn-blue btn-custom stretched-link">
+                View Tasks <i class="fas fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Card 2: My Leaves (Purple) -->
+    <div class="col-md-3">
+        <div class="card h-100 rounded-5 card-purple p-3 bg-white">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary"
+                    style="background-color: #ede9fe !important; color: #7c3aed !important;">
+                    <i class="far fa-calendar-alt fa-lg"></i>
+                </div>
+            </div>
+            <h5 class="fw-bold text-dark mt-2">My Leaves</h5>
+            <p class="text-muted small mb-4">Apply for time off .</p>
+            <a href="{{ url_for('employee.leave') }}" class="btn btn-indigo btn-custom stretched-link">
+                Manage <i class="fas fa-check-circle ms-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Card 3: Active Projects (Teal) -->
+    <div class="col-md-3">
+        <div class="card h-100 rounded-5 card-teal p-3 bg-white">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary"
+                    style="background-color: #ccfbf1 !important; color: #0f766e !important;">
+                    <i class="fas fa-project-diagram fa-lg"></i>
+                </div>
+            </div>
+            <h5 class="fw-bold text-dark mt-2">Active Projects</h5>
+            <p class="text-muted small mb-4"> Check the Assigned Projects
+            </p>
+
+            {% if projects|length > 1 %}
+            <div class="dropdown position-static">
+                <button class="btn btn-teal btn-custom dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    Select Project
+                </button>
+                <ul class="dropdown-menu w-100 shadow border-0 rounded-4 mt-2 p-2">
+                    {% for p in projects %}
+                    <li><a class="dropdown-item rounded-3 py-2 fw-bold small"
+                            href="{{ url_for('employee.project_workspace', project_id=p.id) }}">{{ p.title }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% elif projects|length == 1 %}
+            <a href="{{ url_for('employee.project_workspace', project_id=projects[0].id) }}"
+                class="btn btn-teal btn-custom stretched-link">
+                Open Project <i class="fas fa-arrow-right ms-1"></i>
+            </a>
+            {% else %}
+            <a href="{{ url_for('employee.projects') }}" class="btn btn-teal btn-custom stretched-link">View
+                Projects</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Card 4: Support Chatbot (Indigo) -->
+    <div class="col-md-3">
+        <div class="card h-100 rounded-5 card-indigo p-3 bg-white">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary"
+                    style="background-color: #e0e7ff !important; color: #a855f7 !important;">
+                    <i class="fas fa-robot fa-lg"></i>
+                </div>
+            </div>
+            <h5 class="fw-bold text-dark mt-2">Support Chatbot</h5>
+            <p class="text-muted small mb-4">Get instant assistance anytime.</p>
+            <a href="{{ url_for('employee.chatbot') }}" class="btn btn-indigo btn-custom stretched-link"
+                style="background-color: #9333ea;">
+                Open Chat <i class="fas fa-comment-dots ms-1"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Weekly Schedule Section -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h3 class="fw-bold mb-4">
+            <i class="far fa-calendar-alt me-2 text-primary"></i>This Week's Schedule
+        </h3>
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <div class="row g-3">
+                    {% for day_info in weekly_schedule %}
+                    <div class="col-md-12 col-lg-6 col-xl-4">
+                        <div class="border rounded-3 p-3 h-100" style="background: #f8f9fa;">
+                            <h6 class="fw-bold mb-3 text-primary">
+                                {{ day_info.day_name }} <span class="text-muted small fw-normal ms-1">({{
+                                    day_info.display_date }})</span>
+                                <span class="badge bg-primary bg-opacity-10 text-primary ms-2">
+                                    {{ day_info.tasks|length }}
+                                </span>
+                            </h6>
+                            {% if day_info.tasks|length > 0 %}
+                            <div class="d-grid gap-2">
+                                {% for task in day_info.tasks %}
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body p-2">
+                                        <div class="d-flex align-items-start">
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-1 small fw-bold">{{ task.title }}</h6>
+
+                                                <p class="mb-0 text-muted" style="font-size: 0.75rem;">
+                                                    <i class="far fa-clock me-1"></i>
+                                                    {{ task.deadline[:16] if task.deadline else 'No deadline' }}
+                                                </p>
+                                            </div>
+                                            <span
+                                                class="badge bg-{{ 'warning' if task.status == 'Pending' else 'info' }} bg-opacity-10 text-{{ 'warning' if task.status == 'Pending' else 'info' }} small">
+                                                {{ task.status }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <p class="text-muted small mb-0">
+                                <i class="fas fa-check-circle me-1"></i>No tasks scheduled
+                            </p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Grid Removed -->
+
+<style>
+    .btn-white {
+        background-color: white !important;
+        border: none !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-white:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        background-color: #f8f9fa !important;
+    }
+
+    .shadow-sm {
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+    }
+</style>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        function updateHeroTime() {
+            const now = new Date();
+            const clock = document.getElementById('hero-clock');
+            const date = document.getElementById('hero-date');
+
+            if (clock) {
+                clock.innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+            if (date) {
+                date.innerText = now.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+            }
+        }
+        setInterval(updateHeroTime, 1000);
+        updateHeroTime();
+    });
+
+    function toggleGraph(selector) {
+        const value = selector.value;
+        const graph7 = document.getElementById('graph-container-7');
+        const graph30 = document.getElementById('graph-container-30');
+
+        if (value === '7') {
+            graph7.classList.remove('d-none');
+            graph30.classList.add('d-none');
+        } else {
+            graph7.classList.add('d-none');
+            graph30.classList.remove('d-none');
+        }
+    }
+</script>
+{% endblock %}

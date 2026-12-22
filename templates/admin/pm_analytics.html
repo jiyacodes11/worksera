@@ -1,0 +1,527 @@
+{% extends 'common/dashboard_layout.html' %}
+{% block title %}PM Analytics - WorksEra{% endblock %}
+
+{% block dashboard_padding %}py-5{% endblock %}
+
+{% block dashboard_content %}
+<div class="page-header-container mb-4">
+    <a href="{{ url_for('admin.dashboard') }}"
+        class="btn btn-outline-primary btn-sm rounded-pill fw-bold back-btn-absolute">
+        <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+    </a>
+    <h1 class="page-heading">Team Analytics</h1>
+</div>
+<p class="text-muted lead mb-3 text-center">Overview of employee productivity and efficiency.</p>
+
+<!-- ADVANCED ANALYTICS DASHBOARD -->
+<div class="d-flex align-items-center mb-4">
+    <h4 class="fw-bold text-royal mb-0">Strategic Enterprise Intelligence</h4>
+    <span class="badge bg-royal ms-3">Live Metrics</span>
+</div>
+
+<div class="row g-4 mb-5">
+    <!-- 1. Payroll Growth vs Workforce -->
+    <div class="col-xl-6">
+        <div class="card shadow border-0 h-100">
+            <div class="card-body text-center">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <small class="text-muted fw-bold">Click graph to enlarge</small>
+                    <small class="text-muted fw-bold">Click graph to enlarge</small>
+                    <!-- Filter removed as per request -->
+                </div>
+
+                <div class="graph-container">
+                    {% if analytics_graphs['payroll_growth'] %}
+                    <img src="data:image/png;base64,{{ analytics_graphs['payroll_growth'] }}"
+                        class="img-fluid rounded mb-3 graph-clickable" data-graph-type="payroll_growth"
+                        data-bs-toggle="modal" data-bs-target="#graphModal"
+                        data-graph-title="Payroll Growth vs Workforce Expansion"
+                        style="cursor: pointer; transition: transform 0.2s;">
+                    {% else %}
+                    <div class="alert alert-light border">No data available</div>
+                    {% endif %}
+                </div>
+
+                <div class="bg-light p-3 rounded text-start border-start border-4 border-primary">
+                    <h6 class="fw-bold text-primary mb-1">Payroll Growth vs Workforce</h6>
+                    <p class="small mb-0 text-muted"><strong>Insight:</strong> Ensure payroll cost (Blue) doesn't
+                        outpace headcount growth (Green) without revenue justification.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Departmental Efficiency Index -->
+    <div class="col-xl-6">
+        <div class="card shadow border-0 h-100">
+            <div class="card-body text-center">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <small class="text-muted fw-bold">Click graph to enlarge</small>
+                    <div class="btn-group btn-group-sm" role="group">
+                        <button type="button" class="btn btn-outline-primary active graph-filter" data-filter="all"
+                            data-graph="dept_efficiency">All</button>
+                        <button type="button" class="btn btn-outline-primary graph-filter" data-filter="recent"
+                            data-graph="dept_efficiency">Past 1 Month</button>
+                    </div>
+                </div>
+
+                <div class="graph-container">
+                    {% if analytics_graphs['dept_efficiency'] %}
+                    <img src="data:image/png;base64,{{ analytics_graphs['dept_efficiency'] }}"
+                        class="img-fluid rounded mb-3 graph-clickable" data-graph-type="dept_efficiency"
+                        data-bs-toggle="modal" data-bs-target="#graphModal"
+                        data-graph-title="Departmental Efficiency Index"
+                        style="cursor: pointer; transition: transform 0.2s;">
+                    {% else %}
+                    <div class="alert alert-light border">No data available</div>
+                    {% endif %}
+                </div>
+
+                <div class="bg-light p-3 rounded text-start border-start border-4 border-success">
+                    <h6 class="fw-bold text-success mb-1">Departmental Efficiency Index</h6>
+                    <p class="small mb-0 text-muted"><strong>Insight:</strong> High spend (Bar) with low efficiency
+                        (Line) flags expensive, low-output teams.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Workforce Growth vs Attrition -->
+    <div class="col-xl-6">
+        <div class="card shadow border-0 h-100">
+            <div class="card-body text-center">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <small class="text-muted fw-bold">Click graph to enlarge</small>
+                    <small class="text-muted fw-bold">Click graph to enlarge</small>
+                    <!-- Filter removed as per request -->
+                </div>
+
+                <div class="graph-container">
+                    {% if analytics_graphs['workforce_attrition'] %}
+                    <img src="data:image/png;base64,{{ analytics_graphs['workforce_attrition'] }}"
+                        class="img-fluid rounded mb-3 graph-clickable" data-graph-type="workforce_attrition"
+                        data-bs-toggle="modal" data-bs-target="#graphModal"
+                        data-graph-title="Workforce Growth vs Attrition"
+                        style="cursor: pointer; transition: transform 0.2s;">
+                    {% else %}
+                    <div class="alert alert-light border">No data available</div>
+                    {% endif %}
+                </div>
+
+                <div class="bg-light p-3 rounded text-start border-start border-4 border-danger">
+                    <h6 class="fw-bold text-danger mb-1">Workforce Growth vs Attrition</h6>
+                    <p class="small mb-0 text-muted"><strong>Insight:</strong> Rising attrition (Blue) during growth
+                        (Blue) indicates cultural or leadership failure.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Payroll vs Output Efficiency -->
+    <div class="col-xl-6">
+        <div class="card shadow border-0 h-100">
+            <div class="card-body text-center">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <small class="text-muted fw-bold">Click graph to enlarge</small>
+                    <small class="text-muted fw-bold">Click graph to enlarge</small>
+                    <!-- Filter removed as per request -->
+                </div>
+
+                <div class="graph-container">
+                    {% if analytics_graphs['payroll_efficiency_trend'] %}
+                    <img src="data:image/png;base64,{{ analytics_graphs['payroll_efficiency_trend'] }}"
+                        class="img-fluid rounded mb-3 graph-clickable" data-graph-type="payroll_efficiency_trend"
+                        data-bs-toggle="modal" data-bs-target="#graphModal"
+                        data-graph-title="Payroll vs Task Completion Efficiency"
+                        style="cursor: pointer; transition: transform 0.2s;">
+                    {% else %}
+                    <div class="alert alert-light border">No data available</div>
+                    {% endif %}
+                </div>
+
+                <div class="bg-light p-3 rounded text-start border-start border-4 border-warning">
+                    <h6 class="fw-bold text-warning mb-1">Payroll vs Task Completion Efficiency</h6>
+                    <p class="small mb-0 text-muted"><strong>Insight:</strong> If payroll rises (Bar) but task
+                        completion
+                        (Line) dips, organization may be experiencing efficiency issues.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Department Workload Imbalance -->
+    <div class="col-xl-6">
+        <div class="card shadow border-0 h-100">
+            <div class="card-body text-center">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <small class="text-muted fw-bold">Click graph to enlarge</small>
+                    <div class="btn-group btn-group-sm" role="group">
+                        <button type="button" class="btn btn-outline-primary active graph-filter" data-filter="all"
+                            data-graph="workload_imbalance">All</button>
+                        <button type="button" class="btn btn-outline-primary graph-filter" data-filter="recent"
+                            data-graph="workload_imbalance">Past 1 Month</button>
+                    </div>
+                </div>
+
+                <div class="graph-container">
+                    {% if analytics_graphs['workload_imbalance'] %}
+                    <img src="data:image/png;base64,{{ analytics_graphs['workload_imbalance'] }}"
+                        class="img-fluid rounded mb-3 graph-clickable" data-graph-type="workload_imbalance"
+                        data-bs-toggle="modal" data-bs-target="#graphModal"
+                        data-graph-title="Department Workload Imbalance"
+                        style="cursor: pointer; transition: transform 0.2s;">
+                    {% else %}
+                    <div class="alert alert-light border">No data available</div>
+                    {% endif %}
+                </div>
+
+                <div class="bg-light p-3 rounded text-start border-start border-4 border-info">
+                    <h6 class="fw-bold text-info mb-1">Department Workload Imbalance</h6>
+                    <p class="small mb-0 text-muted"><strong>Insight:</strong> High 'Blue' segments (High Complexity)
+                        indicate quality slippage risk.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Burnout Risk Indicator -->
+    <div class="col-xl-6">
+        <div class="card shadow border-0 h-100">
+            <div class="card-body text-center">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <small class="text-muted fw-bold">Click graph to enlarge</small>
+                    <div class="btn-group btn-group-sm" role="group">
+                        <button type="button" class="btn btn-outline-primary active graph-filter" data-filter="all"
+                            data-graph="burnout_risk">All</button>
+                        <button type="button" class="btn btn-outline-primary graph-filter" data-filter="recent"
+                            data-graph="burnout_risk">Past 1 Month</button>
+                    </div>
+                </div>
+
+                <div class="graph-container">
+                    {% if analytics_graphs['burnout_risk'] %}
+                    <img src="data:image/png;base64,{{ analytics_graphs['burnout_risk'] }}"
+                        class="img-fluid rounded mb-3 graph-clickable" data-graph-type="burnout_risk"
+                        data-bs-toggle="modal" data-bs-target="#graphModal" data-graph-title="Burnout Risk Indicator"
+                        style="cursor: pointer; transition: transform 0.2s;">
+                    {% else %}
+                    <div class="alert alert-light border">No data available</div>
+                    {% endif %}
+                </div>
+
+                <div class="bg-light p-3 rounded text-start border-start border-4 border-danger">
+                    <h6 class="fw-bold text-danger mb-1">Burnout Risk Indicator</h6>
+                    <p class="small mb-0 text-muted"><strong>Insight:</strong> Scores above 12.0 require immediate HR
+                        intervention to prevent resignation waves.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Analytics Table -->
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light border-bottom">
+                    <tr>
+                        <th class="ps-4 py-3 border-0 text-muted small fw-bold text-uppercase">Employee</th>
+                        <th class="py-3 border-0 text-muted small fw-bold text-uppercase">Role</th>
+                        <th class="py-3 border-0 text-muted small fw-bold text-uppercase">Active Projects</th>
+                        <th class="py-3 border-0 text-muted small fw-bold text-uppercase">Task Completion</th>
+                        <th class="py-3 border-0 text-muted small fw-bold text-uppercase">Efficiency</th>
+                        <th class="pe-4 py-3 border-0 text-muted small fw-bold text-uppercase text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for data in analytics_data %}
+                    <tr>
+                        <td class="ps-4">
+                            <div class="d-flex align-items-center">
+                                <div class="avatar-circle bg-indigo text-white me-3 d-flex align-items-center justify-content-center rounded-circle"
+                                    style="width: 40px; height: 40px; font-weight: bold;">
+                                    {{ data.full_name[0] }}
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold text-dark">{{ data.full_name }}</h6>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="text-muted">{{ data.designation }}</span>
+                        </td>
+                        <td>
+                            {% if data.active_projects > 0 %}
+                            <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3">
+                                {{ data.active_projects }} Project{% if data.active_projects != 1 %}s{% endif %}
+                            </span>
+                            {% else %}
+                            <span class="text-muted small">None</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="progress flex-grow-1 me-2" style="height: 6px; width: 80px;">
+                                    {% set percent = (data.completed_tasks / data.total_tasks * 100) if
+                                    data.total_tasks
+                                    > 0 else 0 %}
+                                    <div class="progress-bar {% if percent >= 80 %}bg-success{% elif percent >= 50 %}bg-warning{% else %}bg-danger{% endif %}"
+                                        role="progressbar" style="width: {{ percent }}%"></div>
+                                </div>
+                                <span class="small text-muted">{{ data.completed_tasks }}/{{ data.total_tasks
+                                    }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            {% if data.efficiency >= 80 %}
+                            <span class="fw-bold text-success">{{ data.efficiency }}%</span>
+                            {% elif data.efficiency >= 50 %}
+                            <span class="fw-bold text-warning">{{ data.efficiency }}%</span>
+                            {% else %}
+                            <span class="fw-bold text-danger">{{ data.efficiency }}%</span>
+                            {% endif %}
+                        </td>
+                        <td class="pe-4 text-end">
+                            <a href="{{ url_for('admin.pm_analytics_report', emp_id=data.id) }}"
+                                class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                View Report
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Graph View Modal -->
+<div class="modal fade" id="graphModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-royal" id="graphModalTitle">Analytics View</h5>
+                <div class="ms-auto me-3">
+                    <div class="btn-group btn-group-sm" role="group">
+                        <button type="button" class="btn btn-outline-primary active" id="modalFilterAll">All
+                            Data</button>
+                        <button type="button" class="btn btn-outline-primary" id="modalFilterRecent">Past 1
+                            Month</button>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center p-4">
+                <div id="modalLoading" class="spinner-border text-primary d-none" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <img id="modalGraphImage" src="" class="img-fluid rounded shadow-sm" style="max-height: 80vh;">
+                <div id="modalNoData" class="alert alert-warning d-none mt-3">No data available for this selection.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-indigo {
+        background-color: #4338ca !important;
+    }
+
+    .text-indigo {
+        color: #312e81 !important;
+    }
+
+    .graph-clickable:hover {
+        transform: scale(1.02);
+        opacity: 0.95;
+    }
+
+    /* CSS Reveal Animations */
+    @keyframes reveal-up {
+        0% {
+            clip-path: inset(100% 0 0 0);
+        }
+
+        100% {
+            clip-path: inset(0 0 0 0);
+        }
+    }
+
+    @keyframes reveal-left {
+        0% {
+            clip-path: inset(0 100% 0 0);
+        }
+
+        100% {
+            clip-path: inset(0 0 0 0);
+        }
+    }
+
+    /* Apply to Graphs */
+    /* Bar Graphs (Rise from Base) */
+    img[data-graph-type="dept_efficiency"],
+    img[data-graph-type="workload_imbalance"],
+    img[data-graph-type="burnout_risk"],
+    img[data-graph-type="payroll_efficiency_trend"] {
+        animation: reveal-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    /* Line/Area Graphs (Draw from Left) */
+    img[data-graph-type="payroll_growth"],
+    img[data-graph-type="workforce_attrition"] {
+        animation: reveal-left 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // 1. Handle Filter Clicks (On Page)
+        const filterButtons = document.querySelectorAll('.graph-filter');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation(); // Prevent card click
+
+                const filter = this.dataset.filter;
+                const graphType = this.dataset.graph;
+
+                // Update active state
+                const group = this.parentElement;
+                group.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                // Reload Graph
+                loadGraph(graphType, filter, `img[data-graph-type="${graphType}"]`);
+            });
+        });
+
+        // 2. Handle Graph Clicks (Open Modal) - Using Bootstrap Events
+        const graphModalEl = document.getElementById('graphModal');
+        let currentModalGraphType = null;
+        let currentModalFilter = 'all';
+
+        if (graphModalEl) {
+            graphModalEl.addEventListener('show.bs.modal', function (event) {
+                // Button (or image) that triggered the modal
+                const button = event.relatedTarget;
+
+                if (!button) return; // Should not happen
+
+                const graphType = button.dataset.graphType;
+                const graphTitle = button.dataset.graphTitle;
+                const currentSrc = button.src;
+
+                // Set Modal Content
+                document.getElementById('graphModalTitle').textContent = graphTitle;
+                document.getElementById('modalGraphImage').src = currentSrc;
+
+                // Reset filters in modal based on what was active in the card
+                const activeFilterBtn = document.querySelector(`.graph-filter[data-graph="${graphType}"].active`);
+                currentModalFilter = activeFilterBtn ? activeFilterBtn.dataset.filter : 'all';
+
+                // Handle Long-Term Only Graphs (Hide Both Options)
+                const longTermGraphs = ['payroll_growth', 'workforce_attrition', 'payroll_efficiency_trend'];
+                const recentBtn = document.getElementById('modalFilterRecent');
+                const allBtn = document.getElementById('modalFilterAll');
+
+                if (longTermGraphs.includes(graphType)) {
+                    recentBtn.classList.add('d-none');
+                    allBtn.classList.add('d-none');
+                    currentModalFilter = 'all'; // Force 'all'
+                } else {
+                    recentBtn.classList.remove('d-none');
+                    allBtn.classList.remove('d-none');
+                }
+
+                // Update modal buttons state
+                document.getElementById('modalFilterAll').classList.toggle('active', currentModalFilter === 'all');
+                document.getElementById('modalFilterRecent').classList.toggle('active', currentModalFilter === 'recent');
+
+                currentModalGraphType = graphType;
+
+                // Set dataset on modal image to trigger CSS animation
+                const modalImg = document.getElementById('modalGraphImage');
+                modalImg.dataset.graphType = graphType;
+
+                document.getElementById('modalNoData').classList.add('d-none');
+                modalImg.classList.remove('d-none');
+            });
+        }
+
+        // 3. Handle Modal Filter Clicks
+        document.getElementById('modalFilterAll').addEventListener('click', function () {
+            updateModalFilter('all');
+        });
+
+        document.getElementById('modalFilterRecent').addEventListener('click', function () {
+            updateModalFilter('recent');
+        });
+
+        function updateModalFilter(filter) {
+            currentModalFilter = filter;
+
+            // Update Buttons
+            document.getElementById('modalFilterAll').classList.toggle('active', filter === 'all');
+            document.getElementById('modalFilterRecent').classList.toggle('active', filter === 'recent');
+
+            // Load Data
+            loadGraph(currentModalGraphType, filter, '#modalGraphImage', true);
+
+            // Optional: consistency sync commented out to avoid race conditions
+            // const pageBtn = document.querySelector(`.graph-filter[data-graph="${currentModalGraphType}"][data-filter="${filter}"]`);
+            // if (pageBtn) pageBtn.click();
+        }
+
+        // Helper to load graph data
+        function loadGraph(graphType, dateRange, targetSelector, isModal = false) {
+            const target = document.querySelector(targetSelector);
+            if (!target) return;
+
+            if (isModal) {
+                document.getElementById('modalLoading').classList.remove('d-none');
+                document.getElementById('modalGraphImage').style.opacity = '0.5';
+            } else {
+                target.style.opacity = '0.5';
+            }
+
+            fetch(`/admin/pm/analytics/graph/${graphType}?date_range=${dateRange}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.image) {
+                        const src = `data:image/png;base64,${data.image}`;
+                        target.src = src;
+
+                        // Force Re-trigger Animation (Works for Modal too now)
+                        target.style.animation = 'none';
+                        target.offsetHeight; /* trigger reflow */
+                        target.style.animation = null;
+
+                        if (isModal) {
+                            document.getElementById('modalNoData').classList.add('d-none');
+                            document.getElementById('modalGraphImage').classList.remove('d-none');
+                        }
+                    } else {
+                        if (isModal) {
+                            document.getElementById('modalGraphImage').classList.add('d-none');
+                            document.getElementById('modalNoData').classList.remove('d-none');
+                        }
+                    }
+                })
+                .catch(err => {
+                    console.error('Error loading graph:', err);
+                })
+                .finally(() => {
+                    if (isModal) {
+                        document.getElementById('modalLoading').classList.add('d-none');
+                        document.getElementById('modalGraphImage').style.opacity = '1';
+                    } else {
+                        target.style.opacity = '1';
+                    }
+                });
+        }
+    });
+</script>
+{% endblock %}
