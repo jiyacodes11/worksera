@@ -15,9 +15,7 @@ from datetime import datetime, timedelta
 import os
 import random
 import string
-from services.graph_service import GraphService
 from services.workload_service import WorkloadService
-from services.resume_analyzer import ResumeAnalyzer
 from database.db_connection import get_db_connection
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
@@ -292,6 +290,7 @@ def analyze_resume(app_id):
     print(f"[DEBUG] Resume Path: {resume_path}")
 
     # Perform Analysis
+    from services.resume_analyzer import ResumeAnalyzer
     analysis_result = ResumeAnalyzer.analyze_resume(resume_path, job_role_title)
     
     print(f"[DEBUG] Analysis Result: {analysis_result}")
@@ -861,6 +860,7 @@ def pm_analytics_list():
         })
     
     # --- Advanced Analytics (Refined Suite) ---
+    from services.graph_service import GraphService
     analytics_graphs = {
         # Keep Recent Payroll Graphs
         'payroll_growth': GraphService.generate_payroll_growth_vs_workforce(date_range='all'),
@@ -886,6 +886,7 @@ def pm_analytics_report(emp_id):
     stats = TaskModel.get_employee_performance(emp_id)
     
     # Fetch Data for Chart.js
+    from services.graph_service import GraphService
     # Status: All Time (as per UI badge)
     status_data = GraphService.get_employee_status_data(emp_id, month_filter=False)
     # Complexity: Current Month (as per user request)
@@ -924,6 +925,7 @@ def pm_project_report(project_id):
     }
     
     # Generate Graph
+    from services.graph_service import GraphService
     graph_data = GraphService.generate_contribution_velocity_chart(labels, data_points)
     
     return render_template('admin/pm_project_report.html', 
@@ -1253,6 +1255,7 @@ def get_analytics_graph(graph_type):
     Query Params: date_range (all, recent)
     """
     date_range = request.args.get('date_range', 'all')
+    from services.graph_service import GraphService
     
     graph_map = {
         'payroll_growth': GraphService.generate_payroll_growth_vs_workforce,

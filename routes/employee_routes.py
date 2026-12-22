@@ -4,7 +4,6 @@ from models.task_model import TaskModel
 from models.leave_model import LeaveModel
 from models.chatbot_model import ChatbotModel
 from services.chatbot_service import ChatbotService
-from services.graph_service import GraphService
 from datetime import datetime, timedelta
 
 employee_bp = Blueprint('employee', __name__, url_prefix='/employee')
