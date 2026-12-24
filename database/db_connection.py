@@ -64,19 +64,27 @@ def init_db():
             if cursor.fetchone()['cnt'] == 0:
                 print("Seeding data...")
                 # Insert manually adapted seed data for SQLite
-                # Seed Admin
-                # Ensure we generate a valid hash for 'admin123'
+                # Seed Admin, HR Manager, and Project Manager accounts
                 try:
                     from werkzeug.security import generate_password_hash
-                    admin_pw = generate_password_hash("admin123")
                 except ImportError:
-                     # Fallback if import fails (unlikely in env)
-                    admin_pw = "pbkdf2:sha256:600000$dummy$hash"
+                    generate_password_hash = None
 
-                cursor.execute("""
-                    INSERT INTO admin (username, email, password_hash) 
-                    VALUES (?, ?, ?)
-                """, ('admin', 'admin@worksera.com', admin_pw))
+                admin_accounts = [
+                    ('admin', 'admin@worksera.com', 'admin123', 'Super Admin'),
+                    ('HR Manager', 'hrmanager@worksera.com', 'hr123', 'HR Manager'),
+                    ('Project Manager', 'pmanager@worksera.com', 'pm123', 'Project Manager'),
+                ]
+                for username, email, raw_pw, role in admin_accounts:
+                    pw_hash = (
+                        generate_password_hash(raw_pw)
+                        if generate_password_hash
+                        else "pbkdf2:sha256:600000$dummy$hash"
+                    )
+                    cursor.execute("""
+                        INSERT INTO admin (username, email, password_hash, role) 
+                        VALUES (?, ?, ?, ?)
+                    """, (username, email, pw_hash, role))
 
                 # Seed job roles and task templates
                 print("Seeding job roles and task templates...")

@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS admin (
     username TEXT UNIQUE NOT NULL,
     email TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
+    role TEXT DEFAULT 'Super Admin',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 -- 2. Job Roles Table

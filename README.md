@@ -26,7 +26,9 @@ When started with a fresh database, WorksEra seeds sample accounts for evaluatio
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| **Admin** | `admin@worksera.com` | `admin123` |
+| **Super Admin** | `admin@worksera.com` | `admin123` |
+| **HR Manager** | `hrmanager@worksera.com` | `hr123` |
+| **Project Manager** | `pmanager@worksera.com` | `pm123` |
 | **Employee** | `alice@worksera.com` | `Alice@123` |
 | **Employee** | `john.doe@example.com` | `John@123` |
 | **Employee** | `jane.smith@example.com` | `Jane@123` |
